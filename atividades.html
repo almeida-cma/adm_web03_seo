@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎮 Desafio Tema 03 • 15 Questões Gamificadas</title>
+<style>
+:root{
+  --bg:#080d1a; --surface:#121a2d; --surface-card:#18243c; --surface-hover:#223252;
+  --primary:#38bdf8; --primary-dark:#0284c7; --accent:#f59e0b; --accent-orange:#ea580c;
+  --purple:#8b5cf6; --pink:#ec4899; --ok:#10b981; --ok-bg:#064e3b; --ok-text:#ecfdf5;
+  --no:#ef4444; --no-bg:#450a0a; --no-text:#fef2f2;
+  --warn:#f59e0b; --warn-bg:#451a03; --warn-text:#fef3c7;
+  --text:#f8fafc; --text-muted:#cbd5e1; --border:#2a3854; --border-focus:#38bdf8;
+  --radius:16px; --trans:all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:radial-gradient(circle at 10% 10%,#1e1b4b 0%,var(--bg) 65%);
+  color:var(--text);min-height:100vh;padding:20px 14px 80px;line-height:1.6;}
+.container{max-width:960px;margin:0 auto;}
+.hud-header{background:#0f172a;border:2px solid var(--border);border-radius:var(--radius);
+  padding:20px 24px;margin-bottom:20px;box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  position:sticky;top:10px;z-index:100;}
+.hud-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.hud-title h1{font-size:1.35rem;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px;}
+.hud-title h1 span{color:var(--primary);}
+.hud-title p{font-size:0.84rem;color:var(--text-muted);}
+.stats-bar{display:flex;gap:10px;align-items:center;}
+.stat-chip{background:#1e293b;border:1px solid var(--border);padding:6px 14px;border-radius:30px;font-size:0.82rem;font-weight:800;}
+.stat-chip.score{color:#fbbf24;border-color:rgba(251,191,36,0.5);}
+.stat-chip.streak{color:#f472b6;border-color:rgba(244,114,182,0.5);}
+.hud-progress{margin-top:14px;}
+.progress-meta{display:flex;justify-content:space-between;font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;}
+.progress-track{height:10px;background:#090e17;border-radius:20px;overflow:hidden;border:1px solid var(--border);}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--primary),var(--purple),var(--pink));transition:width 0.3s ease;}
+.nav-dots{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 14px;margin-bottom:18px;scrollbar-width:thin;}
+.nav-dot{width:30px;height:30px;border-radius:50%;background:#1e293b;border:2px solid var(--border);color:#cbd5e1;font-size:0.72rem;font-weight:800;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:var(--trans);}
+.nav-dot:hover{border-color:var(--primary);color:#fff;}
+.nav-dot.active{background:var(--primary-dark);color:#fff;border-color:#7dd3fc;box-shadow:0 0 12px rgba(56,189,248,0.6);}
+.nav-dot.done-ok{background:var(--ok-bg);border-color:var(--ok);color:#a7f3d0;}
+.nav-dot.done-no{background:var(--no-bg);border-color:var(--no);color:#fca5a5;}
+.question-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:0 10px 30px rgba(0,0,0,0.4);display:none;}
+.question-card.active{display:block;animation:fadeIn 0.25s ease-out;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.q-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(56,189,248,0.15);border:1px solid var(--primary);color:#7dd3fc;font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;padding:5px 14px;border-radius:20px;margin-bottom:14px;}
+.q-statement{font-size:1.12rem;font-weight:700;color:#fff;line-height:1.6;margin-bottom:12px;}
+.q-subtext{font-size:0.9rem;color:var(--text-muted);margin-bottom:16px;background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:8px;border-left:3px solid var(--accent);}
+code{background:#090e17;color:#38bdf8;padding:3px 8px;border-radius:6px;font-family:'Courier New',monospace;font-weight:700;font-size:0.9em;border:1px solid #1e293b;}
+.options-grid{display:flex;flex-direction:column;gap:10px;margin:16px 0;}
+.opt-btn{background:var(--surface-card);border:2px solid var(--border);color:var(--text);border-radius:10px;padding:14px 18px;font-size:0.95rem;text-align:left;cursor:pointer;transition:var(--trans);display:flex;align-items:center;gap:12px;font-family:inherit;}
+.opt-btn:hover:not(:disabled){background:var(--surface-hover);border-color:var(--primary);transform:translateX(4px);}
+.opt-btn.selected-multi{border-color:var(--primary);background:rgba(56,189,248,0.18);box-shadow:0 0 10px rgba(56,189,248,0.25);}
+.opt-btn.correct{background:var(--ok-bg)!important;border-color:var(--ok)!important;color:var(--ok-text)!important;}
+.opt-btn.wrong{background:var(--no-bg)!important;border-color:var(--no)!important;color:var(--no-text)!important;}
+.opt-btn.missed{border-color:#f59e0b!important;border-style:dashed!important;background:rgba(245,158,11,0.12)!important;}
+.opt-btn:disabled{cursor:default;}
+.input-answer-box{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap;}
+.custom-input{flex:1;min-width:220px;padding:13px 16px;background:#090e17;border:2px solid var(--border);border-radius:8px;color:#fff;font-family:inherit;font-size:1rem;outline:none;transition:var(--trans);}
+.custom-input::placeholder{color:#64748b;}
+.custom-input:focus{border-color:var(--border-focus);box-shadow:0 0 10px rgba(56,189,248,0.3);}
+.custom-input:disabled{background:#0d1524!important;color:#fff!important;opacity:1!important;border-color:#475569!important;}
+.input-hint{font-size:0.78rem;color:var(--text-muted);margin-top:6px;display:block;}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+.match-col{display:flex;flex-direction:column;gap:8px;}
+.match-btn{background:var(--surface-card);border:2px solid var(--border);color:var(--text);padding:12px 14px;border-radius:8px;font-size:0.88rem;font-weight:600;cursor:pointer;text-align:left;transition:var(--trans);font-family:inherit;min-height:52px;}
+.match-btn.selected{border-color:var(--accent);background:rgba(245,158,11,0.2);}
+.match-btn.matched{border-color:var(--ok);background:var(--ok-bg);color:var(--ok-text);cursor:default;pointer-events:none;}
+.match-btn.wrong-flash{border-color:var(--no)!important;background:var(--no-bg)!important;color:var(--no-text)!important;animation:shake 0.4s ease;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
+.match-status{font-size:0.8rem;color:var(--text-muted);margin:8px 0;font-weight:700;}
+.match-status .contador-txt{color:var(--primary);}
+.code-error-box{background:#060911;border:2px solid var(--border);border-radius:10px;padding:10px 0;margin:14px 0;font-family:'Courier New',monospace;font-size:0.88rem;}
+.code-line{padding:8px 18px;cursor:pointer;display:flex;gap:14px;transition:var(--trans);color:#f8fafc;align-items:flex-start;}
+.code-line:hover{background:#162032;}
+.code-line.selected-ok{background:var(--ok-bg);border-left:5px solid var(--ok);color:var(--ok-text);}
+.code-line.selected-no{background:var(--no-bg);border-left:5px solid var(--no);color:var(--no-text);}
+.code-line.complemento{opacity:.7;font-style:italic;}
+.line-no{color:#64748b;user-select:none;width:20px;text-align:right;flex-shrink:0;}
+.hotspot-grid{background:#070c18;border:2px solid var(--border);border-radius:12px;padding:20px;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;}
+.hot-card{background:#111827;border:2px solid #1f2937;border-radius:10px;padding:14px 10px;text-align:center;cursor:pointer;transition:var(--trans);}
+.hot-card:hover{border-color:var(--primary);transform:translateY(-2px);}
+.hot-card.picked{border-color:#facc15;box-shadow:0 0 14px rgba(250,204,21,0.6);}
+.hot-card.picked.ok{border-color:var(--ok);box-shadow:0 0 14px rgba(16,185,129,0.6);}
+.hot-card.picked.no{border-color:var(--no);box-shadow:0 0 14px rgba(239,68,68,0.6);}
+.hot-card .emoji{font-size:1.7rem;display:block;margin-bottom:4px;}
+.hot-card .titulo{font-size:0.82rem;font-weight:800;color:#fff;display:block;}
+.feedback-box{display:none;border-radius:10px;padding:16px 20px;margin-top:18px;font-size:0.92rem;line-height:1.6;}
+.feedback-box.show{display:block;animation:fadeIn 0.2s ease-out;}
+.feedback-box.ok{background:var(--ok-bg);border-left:5px solid var(--ok);color:var(--ok-text);}
+.feedback-box.no{background:var(--no-bg);border-left:5px solid var(--no);color:var(--no-text);}
+.q-footer{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:18px;border-top:1px solid var(--border);gap:10px;flex-wrap:wrap;}
+.btn-action{background:linear-gradient(135deg,var(--primary-dark),#2563eb);color:#fff;border:none;padding:12px 26px;border-radius:30px;font-size:0.9rem;font-weight:800;cursor:pointer;transition:var(--trans);display:inline-flex;align-items:center;gap:6px;font-family:inherit;}
+.btn-action:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 18px rgba(2,132,199,0.5);}
+.btn-action:disabled{opacity:0.45;cursor:not-allowed;}
+.btn-sec{background:#1e293b;border:1px solid var(--border);color:#cbd5e1;}
+.btn-sec:hover{color:#fff;border-color:var(--primary);}
+.report-card{display:none;background:var(--surface);border:2px solid var(--primary-dark);border-radius:var(--radius);padding:34px 28px;text-align:center;}
+.report-card.show{display:block;animation:fadeIn 0.3s ease;}
+.report-score{font-size:3.5rem;font-weight:900;color:var(--primary);margin:10px 0;}
+.report-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0;}
+.report-breakdown-card{background:#0d1524;border:1px solid var(--border);border-radius:10px;padding:12px 8px;}
+.report-breakdown-card .valor{font-size:1.5rem;font-weight:900;margin-bottom:2px;}
+.report-breakdown-card .label{font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;font-weight:700;letter-spacing:0.5px;}
+.valor.ok-color{color:var(--ok);}
+.valor.no-color{color:var(--no);}
+.valor.warn-color{color:var(--warn);}
+.report-textarea{width:100%;height:260px;background:#070c16;border:1px solid var(--border);border-radius:8px;padding:12px;color:#e2e8f0;font-family:monospace;font-size:0.8rem;margin:16px 0;resize:vertical;}
+.form-link{display:inline-flex;align-items:center;gap:8px;background:#0d1e1b;border:1px solid var(--ok);color:#d1fae5;padding:10px 18px;border-radius:10px;text-decoration:none;font-size:0.88rem;font-weight:700;transition:var(--trans);margin-top:8px;}
+.form-link:hover{background:#064e3b;color:#fff;}
+@media (max-width:768px){
+  .match-grid,.report-breakdown{grid-template-columns:1fr;}
+  .hud-top{flex-direction:column;align-items:flex-start;}
+  .question-card{padding:20px 14px;}
+  .hotspot-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hud-header">
+    <div class="hud-top">
+      <div class="hud-title">
+        <h1>🎮 Desafio <span>Tema 03</span></h1>
+        <p>SEO Técnico, On-page e Monitoramento • 15 questões gamificadas</p>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-chip score">⚡ <span id="val-score">0</span> pts</div>
+        <div class="stat-chip streak">🔥 Combo <span id="val-streak">0</span>x</div>
+      </div>
+    </div>
+    <div class="hud-progress">
+      <div class="progress-meta">
+        <span>Progresso Geral</span>
+        <span id="txt-prog">Questão 1 de 15</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="bar-prog"></div></div>
+    </div>
+  </header>
+
+  <nav class="nav-dots" id="dots-container" aria-label="Navegador de Questões"></nav>
+
+  <main id="questions-viewport"></main>
+
+  <section class="report-card" id="final-report">
+    <h2>🏆 Desafio Concluído!</h2>
+    <p style="color:var(--text-muted); margin-top:4px;">Confira seu desempenho nas 15 questões do Tema 03</p>
+    <div class="report-score" id="final-score-txt">0 / 15</div>
+    <div class="report-breakdown">
+      <div class="report-breakdown-card">
+        <div class="valor ok-color" id="rep-ok">0</div>
+        <div class="label">✅ Acertos</div>
+      </div>
+      <div class="report-breakdown-card">
+        <div class="valor no-color" id="rep-no">0</div>
+        <div class="label">❌ Erros</div>
+      </div>
+      <div class="report-breakdown-card">
+        <div class="valor warn-color" id="rep-branco">0</div>
+        <div class="label">⏸️ Em Branco</div>
+      </div>
+    </div>
+    <p id="final-feedback-badge" style="font-size:1.15rem; font-weight:800; margin-bottom:14px;"></p>
+    <textarea class="report-textarea" id="report-copy-box" readonly></textarea>
+    <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+      <button type="button" class="btn-action" id="btn-copy-rep">📋 Copiar Resumo</button>
+      <button type="button" class="btn-action btn-sec" onclick="location.reload()">🔄 Reiniciar Desafio</button>
+    </div>
+    <div style="margin-top:16px;">
+      <a class="form-link" href="https://forms.gle/zbUB57A4FteUDsKSA" target="_blank" rel="noopener">
+        📝 Enviar relatório no Google Forms
+      </a>
+    </div>
+  </section>
+</div>
+
+<script>
+var DATABASE = [
+  { id:1, type:"choice", badge:"1. Múltipla Escolha • Onde mora o SEO",
+    title:"Segundo o material, o SEO se distribui em três frentes complementares. Quais são?",
+    options:[
+      { t:"SEO técnico (infraestrutura), SEO on-page (HTML) e SEO externo (ferramentas de monitoramento).", ok:true },
+      { t:"Apenas SEO on-page — o resto é opcional.", ok:false },
+      { t:"Apenas SEO técnico — HTML é detalhe.", ok:false },
+      { t:"Apenas conteúdo — sem texto, nada mais importa.", ok:false }
+    ],
+    exp:"As três frentes são: técnico/infraestrutura (fora do código), on-page (HTML) e estratégico/monitoramento (ferramentas). Nenhuma resolve sozinha."
+  },
+  { id:2, type:"tf", badge:"2. Verdadeiro ou Falso • Infraestrutura",
+    title:"Segundo o material, uma parte importante do SEO está implementada fora do código-fonte das páginas — em configurações de hospedagem, ferramentas de gestão, arquivos auxiliares e serviços externos.",
+    ok:true,
+    exp:"Verdadeiro. robots.txt, sitemap.xml, HTTPS, cache, CDN e cabeçalhos HTTP ficam fora do HTML."
+  },
+  { id:3, type:"multi", badge:"3. Múltiplas Respostas • Recursos de Infraestrutura",
+    title:"Quais dos recursos abaixo são considerados SEO técnico de INFRAESTRUTURA (fora do código)? (Selecione todos)",
+    options:[
+      { t:"robots.txt na raiz do domínio", ok:true },
+      { t:"sitemap.xml na raiz do domínio", ok:true },
+      { t:"Certificado HTTPS/SSL", ok:true },
+      { t:"Configuração de CDN", ok:true },
+      { t:"Tag `<title>` de cada página", ok:false },
+      { t:"Meta description", ok:false }
+    ],
+    exp:"Title e meta description são on-page (dentro do HTML). Os demais — robots, sitemap, HTTPS, CDN (e também cache, compressão, redirecionamentos, DNS, cabeçalhos) — são infraestrutura."
+  },
+  { id:4, type:"typed", badge:"4. Resposta Digitada • Arquivo de Rastreamento",
+    title:"Qual é o nome exato do arquivo (com extensão) que orienta os robôs sobre quais áreas do site podem ser rastreadas?",
+    sub:"Digite o nome completo do arquivo:",
+    answer:"robots.txt",
+    exp:"robots.txt — arquivo de texto na raiz do domínio que diz ao Googlebot o que rastrear e o que não rastrear.",
+    exato:true
+  },
+  { id:5, type:"number", badge:"5. Resposta Numérica • Infraestrutura",
+    title:"Segundo o material, quantos recursos de infraestrutura são listados na tabela de SEO técnico?",
+    sub:"Informe apenas o número (aceita também 'nove'):",
+    answer:9,
+    exp:"São 9: robots.txt, sitemap.xml, HTTPS/SSL, redirecionamentos 301, DNS e domínio, compressão GZIP/Brotli, cache, CDN e cabeçalhos HTTP.",
+    aceitaPorExtenso:["nove","9","9.0","9,0"]
+  },
+  { id:6, type:"match", badge:"6. Associação • Recursos × Finalidades",
+    title:"Associe cada recurso de infraestrutura à sua finalidade:",
+    pairs:[
+      { left:"robots.txt", right:"Orienta robôs sobre áreas que podem rastrear" },
+      { left:"sitemap.xml", right:"Informa aos buscadores quais páginas descobrir" },
+      { left:"HTTPS/SSL", right:"Garante conexão segura" },
+      { left:"Redirecionamento 301", right:"Direciona URLs antigas para novas" }
+    ],
+    exp:"Esses quatro são a base da infraestrutura. Sem eles, o melhor HTML do mundo não aparece no Google."
+  },
+  { id:7, type:"multi", badge:"7. Múltiplas Respostas • On-page",
+    title:"Quais dos itens abaixo são elementos de SEO ON-PAGE (dentro do HTML)? (Selecione todos)",
+    options:[
+      { t:"`<title>` da página", ok:true },
+      { t:"Meta description", ok:true },
+      { t:"Hierarquia H1/H2/H3", ok:true },
+      { t:"Tag canonical", ok:true },
+      { t:"Schema.org em JSON-LD", ok:true },
+      { t:"robots.txt na raiz", ok:false }
+    ],
+    exp:"Todos os itens de HTML são on-page. O robots.txt é infraestrutura — fica fora do HTML."
+  },
+  { id:8, type:"errorcode", badge:"8. Caça ao Erro • Head mal configurado",
+    title:"Clique na linha com problema de SEO on-page:",
+    lines:[
+      "<title>Curso de Programação | ByteHub</title>",
+      "<meta name=\"description\" content=\"Aprenda programação com projetos práticos.\">",
+      "<link rel=\"canonical\" href=\"https://bytehub.top/cursos/programacao\">",
+      "<meta name=\"robots\" content=\"noindex, nofollow\">",
+      "<img src=\"curso.jpg\" alt=\"Aluno programando em notebook\">"
+    ],
+    errLine:3,
+    exp:"'noindex, nofollow' manda o Google NÃO indexar a página e NÃO seguir os links. Em uma página de curso que quer aparecer nas buscas, é o oposto do que se quer. O correto para uma página pública é `index, follow`."
+  },
+  { id:9, type:"hotspot", badge:"9. Hotspot • Ferramentas de Monitoramento",
+    title:"Clique na ferramenta que avalia desempenho, experiência e Core Web Vitals (LCP, INP, CLS):",
+    target:"psi",
+    cards:[
+      { key:"gsc", emoji:"🔍", title:"Search Console" },
+      { key:"ga4", emoji:"📊", title:"Google Analytics 4" },
+      { key:"psi", emoji:"⚡", title:"PageSpeed Insights" },
+      { key:"trel", emoji:"📈", title:"Trends" }
+    ],
+    exp:"PageSpeed Insights é a ferramenta da Google que mede Core Web Vitals: LCP (largest contentful paint), INP (interaction to next paint) e CLS (cumulative layout shift)."
+  },
+  { id:10, type:"tf", badge:"10. Verdadeiro ou Falso • PageSpeed ≠ SEO",
+    title:"Você pode afirmar que 'score 100 no PageSpeed' significa que o SEO do site está perfeito.",
+    ok:false,
+    exp:"FALSO. PageSpeed mede DESEMPENHO de carregamento e Core Web Vitals. Ele tem uma seção de checagens de SEO, mas o score grande é de performance. É possível ter 100 de performance e meta description ausente, alt vazio, title genérico — tudo isso são problemas de SEO que não aparecem no score."
+  },
+  { id:11, type:"choice", badge:"11. Múltipla Escolha • GitHub Pages",
+    title:"Em uma landing page publicada no GitHub Pages, qual recurso de SEO NÃO é possível configurar?",
+    options:[
+      { t:"robots.txt na raiz do repositório", ok:false },
+      { t:"sitemap.xml na raiz do repositório", ok:false },
+      { t:"Meta tags no HTML", ok:false },
+      { t:"Redirecionamentos 301 configurados no servidor", ok:true }
+    ],
+    exp:"GitHub Pages não tem servidor configurável — não é possível criar regras de redirecionamento 301 via servidor (só workarounds em HTML via meta refresh, o que não é a mesma coisa para SEO)."
+  },
+  { id:12, type:"gap", badge:"12. Completar Lacuna • Alt de imagens",
+    title:"Complete a frase sobre o atributo ALT:",
+    snippet:'O <b>_____1_____</b> da imagem é a descrição textual usada pelo Google para indexar imagens e pelo leitor de tela para pessoas com deficiência visual. Ele deve ser descritivo quando a imagem carrega informação, e vazio quando é puramente decorativa.',
+    options:["alt","title","canonical","src"],
+    correct:"alt",
+    exp:"ALT é duplo: SEO (Google Imagens) + acessibilidade (leitor de tela). Preencher alt de forma descritiva é boa prática. Deixar vazio também é válido quando a imagem é decorativa — mas nunca deixar ausente em imagens informativas."
+  },
+  { id:13, type:"match", badge:"13. Associação • Ferramentas × Funções",
+    title:"Associe cada ferramenta à sua função:",
+    pairs:[
+      { left:"Google Search Console", right:"Acompanha indexação, erros e desempenho nas pesquisas" },
+      { left:"Google Analytics 4", right:"Analisa visitantes, origens de tráfego e conversões" },
+      { left:"PageSpeed Insights", right:"Avalia desempenho, experiência e Core Web Vitals" },
+      { left:"robots.txt", right:"Orienta robôs sobre áreas a rastrear (não é ferramenta)" }
+    ],
+    exp:"As três primeiras são ferramentas de monitoramento (externas). robots.txt não é ferramenta — é arquivo de infraestrutura. A pergunta testa se você distingue os dois conceitos."
+  },
+  { id:14, type:"choice", badge:"14. Múltipla Escolha • Distribuição",
+    title:"Segundo o material, qual é a divisão correta de responsabilidades no SEO?",
+    options:[
+      { t:"O desenvolvedor faz apenas on-page; infraestrutura e monitoramento são tarefas de marketing.", ok:false },
+      { t:"O desenvolvedor faz on-page; infraestrutura faz o técnico; marketing faz o estratégico. As três frentes se complementam.", ok:true },
+      { t:"Só existe SEO on-page — o resto não é SEO.", ok:false },
+      { t:"Só existe SEO técnico — HTML é detalhe.", ok:false }
+    ],
+    exp:"Nenhuma frente sozinha resolve. O desenvolvedor domina on-page, mas precisa conhecer infraestrutura para não entregar páginas que o robô não consegue rastrear."
+  },
+  { id:15, type:"errorcode", badge:"15. Caça ao Erro • Layout shift",
+    title:"Clique na linha que PIORA o CLS (Cumulative Layout Shift) numa landing page:",
+    lines:[
+      "<img src=\"hero.jpg\" alt=\"Banner promocional\" width=\"1200\" height=\"600\" loading=\"eager\">",
+      "<link rel=\"preload\" as=\"image\" href=\"hero.jpg\">",
+      "<img src=\"hero.jpg\" alt=\"Banner\" style=\"width:100%;height:400px;\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">"
+    ],
+    errLine:2,
+    exp:"A linha 3 não define width/height — o navegador não sabe o tamanho da imagem até carregá-la, o layout 'pula' quando ela chega (CLS alto). A linha 1 é o correto: width/height explícitos reservam espaço antes do carregamento, mantendo a estabilidade visual."
+  }
+];
+
+var curQ = 0, score = 0, streak = 0;
+var userAnswers = {};
+
+function initApp() { renderNavDots(); renderAllQuestions(); showQuestion(0); updateHUD(); }
+
+function updateHUD() {
+  document.getElementById('val-score').textContent = score;
+  document.getElementById('val-streak').textContent = streak;
+  var answeredCount = Object.keys(userAnswers).filter(function(k){ return userAnswers[k] && userAnswers[k].status !== 'branco'; }).length;
+  document.getElementById('txt-prog').textContent = 'Questão ' + (curQ + 1) + ' de ' + DATABASE.length + ' (' + answeredCount + ' respondidas)';
+  document.getElementById('bar-prog').style.width = ((answeredCount / DATABASE.length) * 100) + '%';
+}
+
+function renderNavDots() {
+  var container = document.getElementById('dots-container');
+  container.innerHTML = '';
+  DATABASE.forEach(function(q, idx){
+    var dot = document.createElement('button');
+    dot.className = 'nav-dot';
+    dot.id = 'dot-' + idx;
+    dot.textContent = idx + 1;
+    dot.onclick = function(){ showQuestion(idx); };
+    container.appendChild(dot);
+  });
+}
+
+function showQuestion(idx) {
+  if(idx < 0 || idx >= DATABASE.length) return;
+  curQ = idx;
+  document.querySelectorAll('.question-card').forEach(function(c){ c.classList.remove('active'); });
+  var target = document.getElementById('q-card-' + idx);
+  if(target) target.classList.add('active');
+  document.querySelectorAll('.nav-dot').forEach(function(d){ d.classList.remove('active'); });
+  var dot = document.getElementById('dot-' + idx);
+  if(dot){
+    dot.classList.add('active');
+    dot.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+  }
+  updateHUD();
+}
+
+function normalizarNumero(raw) {
+  if (!raw) return NaN;
+  return parseFloat(raw.replace(",", ".").trim());
+}
+
+function renderAllQuestions() {
+  var viewport = document.getElementById('questions-viewport');
+  viewport.innerHTML = '';
+  DATABASE.forEach(function(q, idx){
+    var card = document.createElement('section');
+    card.className = 'question-card';
+    card.id = 'q-card-' + idx;
+    var bodyHTML = '';
+
+    if(q.type === 'choice'){
+      bodyHTML = '<div class="options-grid">' + q.options.map(function(opt, oIdx){
+        return '<button type="button" class="opt-btn" onclick="checkChoice(' + idx + ',' + oIdx + ')">' +
+               '<strong style="color:var(--primary);font-size:1.05rem;">' + ['A','B','C','D'][oIdx] + '</strong>' +
+               '<span>' + escapeHTML(opt.t) + '</span></button>';
+      }).join('') + '</div>';
+    } else if(q.type === 'tf'){
+      bodyHTML = '<div class="options-grid">' +
+        '<button type="button" class="opt-btn" onclick="checkTF(' + idx + ', true)"><strong style="color:var(--ok);font-size:1.2rem;">V</strong> <span>Verdadeiro</span></button>' +
+        '<button type="button" class="opt-btn" onclick="checkTF(' + idx + ', false)"><strong style="color:var(--no);font-size:1.2rem;">F</strong> <span>Falso</span></button>' +
+        '</div>';
+    } else if(q.type === 'multi'){
+      bodyHTML = '<div class="options-grid" id="multi-opts-' + idx + '">' +
+        q.options.map(function(opt, oIdx){
+          return '<button type="button" class="opt-btn" onclick="toggleMulti(' + idx + ',' + oIdx + ')">' +
+                 '<span class="chk-box" style="font-size:1.1rem;color:var(--primary);">⬜</span>' +
+                 '<span>' + escapeHTML(opt.t) + '</span></button>';
+        }).join('') +
+        '</div><button type="button" class="btn-action" id="btn-multi-' + idx + '" style="margin-top:12px;" onclick="checkMulti(' + idx + ')">Confirmar Seleção</button>';
+    } else if(q.type === 'typed' || q.type === 'number'){
+      var hint = q.type === 'number' ? 'Aceita o número ou a palavra por extenso.' : '';
+      bodyHTML = '<div class="input-answer-box">' +
+        '<input type="text" class="custom-input" id="input-' + idx + '" ' +
+        'placeholder="' + (q.type === 'number' ? 'Ex: 9' : 'Digite a resposta...') + '" ' +
+        'autocomplete="off" onkeydown="if(event.key===\'Enter\') checkInput(' + idx + ')">' +
+        '<button type="button" class="btn-action" onclick="checkInput(' + idx + ')">Confirmar</button></div>' +
+        (hint ? '<span class="input-hint">💡 ' + hint + '</span>' : '');
+    } else if(q.type === 'match'){
+      var rightPairs = shuffle(q.pairs.map(function(p, pIdx){ return { pIdx:pIdx, right:p.right }; }));
+      bodyHTML = '<div class="match-status" id="match-status-' + idx + '">Pares corretos: <span class="contador-txt" id="match-count-' + idx + '">0</span> de ' + q.pairs.length + '</div>' +
+        '<div class="match-grid">' +
+        '<div class="match-col" id="match-l-' + idx + '">' +
+        q.pairs.map(function(p, pIdx){
+          return '<button type="button" class="match-btn" data-type="l" data-idx="' + pIdx + '" onclick="clickMatch(' + idx + ',\'l\',' + pIdx + ')">' + escapeHTML(p.left) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="match-col" id="match-r-' + idx + '">' +
+        rightPairs.map(function(rp, rIdx){
+          return '<button type="button" class="match-btn" data-type="r" data-ridx="' + rIdx + '" data-pair="' + rp.pIdx + '" onclick="clickMatch(' + idx + ',\'r\',' + rIdx + ')">' + escapeHTML(rp.right) + '</button>';
+        }).join('') + '</div></div>';
+    } else if(q.type === 'gap'){
+      bodyHTML = '<div style="background:#070c16;padding:18px;border:2px solid var(--border);border-radius:10px;font-family:monospace;margin:16px 0;font-size:1rem;color:#fff;line-height:1.7;">' +
+        q.snippet.replace('_____1_____', '<select class="gap-select" id="gap-sel-' + idx + '" style="background:#0d1524;color:#38bdf8;border:2px solid #38bdf8;padding:5px 10px;border-radius:6px;font-family:monospace;font-weight:bold;font-size:0.95rem;">' +
+          '<option value="">-- escolha --</option>' +
+          q.options.map(function(o){ return '<option value="' + escapeHTML(o) + '">' + escapeHTML(o) + '</option>'; }).join('') +
+          '</select>') +
+        '</div><button type="button" class="btn-action" id="btn-gap-' + idx + '" onclick="checkGap(' + idx + ')">Confirmar Lacuna</button>';
+    } else if(q.type === 'hotspot'){
+      bodyHTML = '<div class="hotspot-grid">' +
+        q.cards.map(function(c){
+          return '<div class="hot-card" onclick="clickHotspot(' + idx + ',\'' + c.key + '\',this)">' +
+                 '<span class="emoji">' + c.emoji + '</span><span class="titulo">' + escapeHTML(c.title) + '</span></div>';
+        }).join('') + '</div>';
+    } else if(q.type === 'errorcode'){
+      bodyHTML = '<div class="code-error-box">' +
+        q.lines.map(function(l, lIdx){
+          return '<div class="code-line" data-lidx="' + lIdx + '" onclick="clickErrorLine(' + idx + ',' + lIdx + ')">' +
+                 '<span class="line-no">' + (lIdx + 1) + '</span>' +
+                 '<code style="background:transparent;border:none;padding:0;color:inherit;">' + escapeHTML(l) + '</code></div>';
+        }).join('') + '</div>';
+    }
+
+    card.innerHTML =
+      '<div class="q-badge">' + q.badge + '</div>' +
+      '<div class="q-statement">' + escapeHTML(q.title) + '</div>' +
+      (q.sub ? '<div class="q-subtext">' + escapeHTML(q.sub) + '</div>' : '') +
+      bodyHTML +
+      '<div class="feedback-box" id="fb-' + idx + '"></div>' +
+      '<div class="q-footer">' +
+        '<button type="button" class="btn-action btn-sec" onclick="showQuestion(Math.max(0,' + (idx - 1) + '))" ' + (idx === 0 ? 'disabled' : '') + '>⬅ Anterior</button>' +
+        '<span style="font-size:0.85rem;color:var(--text-muted);font-weight:800;">' + (idx + 1) + ' / ' + DATABASE.length + '</span>' +
+        '<button type="button" class="btn-action" onclick="nextOrFinish(' + idx + ')">' + (idx === DATABASE.length - 1 ? 'Finalizar Desafio 🏁' : 'Próxima ➡') + '</button>' +
+      '</div>';
+    viewport.appendChild(card);
+  });
+}
+
+function registerAnswer(qIdx, isOk, expText, respostaDada) {
+  if (userAnswers[qIdx] && userAnswers[qIdx].status !== 'branco') return;
+  userAnswers[qIdx] = {
+    status: isOk ? 'ok' : 'no',
+    resposta: respostaDada || null,
+    questao: DATABASE[qIdx]
+  };
+  var fb = document.getElementById('fb-' + qIdx);
+  fb.className = 'feedback-box show ' + (isOk ? 'ok' : 'no');
+  fb.innerHTML = '<strong>' + (isOk ? '✅ Resposta Correta!' : '❌ Resposta Incorreta.') + '</strong><br>' + escapeHTML(expText) +
+    (respostaDada ? '<br><small style="opacity:0.8;">Sua resposta: <em>' + escapeHTML(respostaDada) + '</em></small>' : '');
+  var dot = document.getElementById('dot-' + qIdx);
+  if (dot) dot.className = 'nav-dot ' + (isOk ? 'done-ok' : 'done-no');
+  if (isOk) { score += 100 + (streak * 20); streak++; } else { streak = 0; }
+  updateHUD();
+}
+
+function checkChoice(qIdx, optIdx) {
+  var q = DATABASE[qIdx];
+  var isOk = q.options[optIdx].ok;
+  var btns = document.querySelectorAll('#q-card-' + qIdx + ' .opt-btn');
+  btns.forEach(function(b, i){
+    b.disabled = true;
+    if (q.options[i].ok) b.classList.add('correct');
+    else if (i === optIdx) b.classList.add('wrong');
+  });
+  registerAnswer(qIdx, isOk, q.exp, q.options[optIdx].t);
+}
+
+function checkTF(qIdx, val) {
+  var q = DATABASE[qIdx];
+  var respostaTexto = val ? 'Verdadeiro' : 'Falso';
+  var isOk = (q.ok === val);
+  var btns = document.querySelectorAll('#q-card-' + qIdx + ' .opt-btn');
+  btns.forEach(function(b){ b.disabled = true; });
+  if (val === true) btns[0].classList.add(isOk ? 'correct' : 'wrong');
+  else btns[1].classList.add(isOk ? 'correct' : 'wrong');
+  registerAnswer(qIdx, isOk, q.exp, respostaTexto);
+}
+
+var multiState = {};
+function toggleMulti(qIdx, oIdx) {
+  if (userAnswers[qIdx]) return;
+  if (!multiState[qIdx]) multiState[qIdx] = new Set();
+  var set = multiState[qIdx];
+  var btn = document.querySelectorAll('#multi-opts-' + qIdx + ' .opt-btn')[oIdx];
+  if (set.has(oIdx)) {
+    set.delete(oIdx);
+    btn.classList.remove('selected-multi');
+    btn.querySelector('.chk-box').textContent = '⬜';
+  } else {
+    set.add(oIdx);
+    btn.classList.add('selected-multi');
+    btn.querySelector('.chk-box').textContent = '☑️';
+  }
+}
+
+function checkMulti(qIdx) {
+  if (userAnswers[qIdx] !== undefined) return;
+  var q = DATABASE[qIdx];
+  var chosen = multiState[qIdx] || new Set();
+  if (chosen.size === 0) { alert('Marque ao menos uma opção antes de confirmar.'); return; }
+  var correctIndices = q.options.map(function(o, i){ return o.ok ? i : null; }).filter(function(i){ return i !== null; });
+  var isOk = correctIndices.length === chosen.size && correctIndices.every(function(i){ return chosen.has(i); });
+  var btns = document.querySelectorAll('#multi-opts-' + qIdx + ' .opt-btn');
+  btns.forEach(function(b, i){
+    b.disabled = true;
+    if (q.options[i].ok && chosen.has(i)) { b.className = 'opt-btn correct'; b.querySelector('.chk-box').textContent = '✅'; }
+    else if (q.options[i].ok && !chosen.has(i)) { b.className = 'opt-btn missed'; b.querySelector('.chk-box').textContent = '⚠️'; }
+    else if (!q.options[i].ok && chosen.has(i)) { b.className = 'opt-btn wrong'; b.querySelector('.chk-box').textContent = '❌'; }
+  });
+  var btnConf = document.getElementById('btn-multi-' + qIdx);
+  if (btnConf) { btnConf.disabled = true; btnConf.textContent = 'Respondido'; }
+  var respTexto = Array.from(chosen).sort().map(function(i){ return q.options[i].t; }).join(' | ');
+  registerAnswer(qIdx, isOk, q.exp, respTexto);
+}
+
+function checkInput(qIdx) {
+  var q = DATABASE[qIdx];
+  var input = document.getElementById('input-' + qIdx);
+  var raw = input.value.trim();
+  if (!raw) { alert('Digite algo antes de confirmar.'); return; }
+  input.disabled = true;
+  var isOk = false;
+  var respDada = raw;
+  if (q.type === 'number') {
+    var texto = raw.toLowerCase();
+    if (q.aceitaPorExtenso && q.aceitaPorExtenso.indexOf(texto) !== -1) { isOk = true; }
+    else { var num = normalizarNumero(raw); isOk = !isNaN(num) && (num === q.answer); }
+  } else if (q.exato) {
+    isOk = raw.toLowerCase().trim() === q.answer.toLowerCase();
+  } else {
+    isOk = raw.toLowerCase().indexOf(q.answer) !== -1;
+  }
+  input.style.borderColor = isOk ? 'var(--ok)' : 'var(--no)';
+  input.style.background = isOk ? 'rgba(16,185,129,0.1)' : 'rgba(239,68,68,0.1)';
+  registerAnswer(qIdx, isOk, q.exp, respDada + (isOk ? '' : ' (esperado: ' + q.answer + ')'));
+}
+
+var matchState = {};
+function clickMatch(qIdx, side, val) {
+  if (userAnswers[qIdx] !== undefined) return;
+  if (!matchState[qIdx]) matchState[qIdx] = { l:null, r:null, matches:{}, erros:0 };
+  var st = matchState[qIdx];
+  var elSide = side === 'l'
+    ? document.querySelector('#match-l-' + qIdx + ' [data-idx="' + val + '"]')
+    : document.querySelector('#match-r-' + qIdx + ' [data-ridx="' + val + '"]');
+  if (side === 'l') {
+    document.querySelectorAll('#match-l-' + qIdx + ' .match-btn').forEach(function(b){ b.classList.remove('selected'); });
+    st.l = val;
+    if(elSide) elSide.classList.add('selected');
+  } else {
+    document.querySelectorAll('#match-r-' + qIdx + ' .match-btn').forEach(function(b){ b.classList.remove('selected'); });
+    st.r = val;
+    if(elSide) elSide.classList.add('selected');
+  }
+  if (st.l !== null && st.r !== null) {
+    var q = DATABASE[qIdx];
+    var elDir = document.querySelector('#match-r-' + qIdx + ' [data-ridx="' + st.r + '"]');
+    var pairIdxDir = elDir ? parseInt(elDir.dataset.pair, 10) : -1;
+    var isCorrectPair = (st.l === pairIdxDir);
+    if (isCorrectPair) {
+      var elEsq = document.querySelector('#match-l-' + qIdx + ' [data-idx="' + st.l + '"]');
+      if(elEsq) { elEsq.classList.add('matched'); elEsq.disabled = true; }
+      if(elDir) { elDir.classList.add('matched'); elDir.disabled = true; }
+      st.matches[st.l] = true;
+      var contEl = document.getElementById('match-count-' + qIdx);
+      if (contEl) contEl.textContent = Object.keys(st.matches).length;
+    } else {
+      st.erros++;
+      if(elDir) { elDir.classList.add('wrong-flash'); setTimeout(function(){ elDir.classList.remove('wrong-flash'); }, 400); }
+    }
+    st.l = null; st.r = null;
+    document.querySelectorAll('#q-card-' + qIdx + ' .match-btn').forEach(function(b){ b.classList.remove('selected'); });
+    if (Object.keys(st.matches).length === q.pairs.length) {
+      var isPerfeito = st.erros === 0;
+      var expFinal = q.exp + (isPerfeito ? '' : ' (com ' + st.erros + ' tentativa(s) com erro)');
+      registerAnswer(qIdx, isPerfeito, expFinal, 'Todos os ' + q.pairs.length + ' pares corretos' + (isPerfeito ? '' : ' — ' + st.erros + ' erro(s)'));
+    }
+  }
+}
+
+function checkGap(qIdx) {
+  if (userAnswers[qIdx] !== undefined) return;
+  var q = DATABASE[qIdx];
+  var sel = document.getElementById('gap-sel-' + qIdx);
+  if (!sel.value) { alert('Escolha uma opção antes de confirmar.'); return; }
+  var isOk = (sel.value === q.correct);
+  sel.disabled = true;
+  var btn = document.getElementById('btn-gap-' + qIdx);
+  if (btn) { btn.disabled = true; btn.textContent = 'Respondido'; }
+  registerAnswer(qIdx, isOk, q.exp, sel.value);
+}
+
+function clickHotspot(qIdx, keyName, el) {
+  if (userAnswers[qIdx] !== undefined) return;
+  var q = DATABASE[qIdx];
+  var isOk = (keyName === q.target);
+  document.querySelectorAll('#q-card-' + qIdx + ' .hot-card').forEach(function(c){ c.classList.remove('picked','ok','no'); });
+  el.classList.add('picked');
+  el.classList.add(isOk ? 'ok' : 'no');
+  var cardClicado = q.cards.filter(function(c){ return c.key === keyName; })[0];
+  registerAnswer(qIdx, isOk, q.exp, cardClicado ? cardClicado.title : keyName);
+}
+
+function clickErrorLine(qIdx, lineIdx) {
+  if (userAnswers[qIdx] !== undefined) return;
+  var q = DATABASE[qIdx];
+  var isOk = (lineIdx === q.errLine);
+  var lines = document.querySelectorAll('#q-card-' + qIdx + ' .code-line');
+  lines.forEach(function(l){ l.style.pointerEvents = 'none'; });
+  if (isOk) {
+    lines[lineIdx].classList.add('selected-ok');
+    lines[lineIdx].style.borderLeft = '5px solid var(--ok)';
+  } else {
+    lines[lineIdx].classList.add('selected-no');
+    lines[lineIdx].style.borderLeft = '5px solid var(--no)';
+    lines[q.errLine].classList.add('selected-ok');
+    lines[q.errLine].style.borderLeft = '5px solid var(--ok)';
+    lines[q.errLine].classList.add('complemento');
+  }
+  registerAnswer(qIdx, isOk, q.exp, 'Linha ' + (lineIdx + 1) + ': "' + q.lines[lineIdx].substring(0, 60) + '..."');
+}
+
+function nextOrFinish(idx) {
+  if (idx < DATABASE.length - 1) { showQuestion(idx + 1); }
+  else {
+    var brancos = DATABASE.filter(function(_, i){ return userAnswers[i] === undefined; }).length;
+    if (brancos > 0) {
+      if (!confirm('Você tem ' + brancos + ' questão(ões) sem responder — serão contadas como EM BRANCO.\n\nDeseja finalizar assim mesmo?\n\n(Cancele para voltar e revisar)')) return;
+    }
+    showFinalReport();
+  }
+}
+
+function showFinalReport() {
+  document.getElementById('questions-viewport').style.display = 'none';
+  document.getElementById('dots-container').style.display = 'none';
+  var report = document.getElementById('final-report');
+  report.classList.add('show');
+  var total = DATABASE.length;
+  var corretCount = 0, erradoCount = 0, brancoCount = 0;
+  DATABASE.forEach(function(_, i){
+    if (userAnswers[i] === undefined) brancoCount++;
+    else if (userAnswers[i].status === 'ok') corretCount++;
+    else erradoCount++;
+  });
+  var pct = Math.round((corretCount / total) * 100);
+  document.getElementById('final-score-txt').textContent = corretCount + ' / ' + total;
+  document.getElementById('rep-ok').textContent = corretCount;
+  document.getElementById('rep-no').textContent = erradoCount;
+  document.getElementById('rep-branco').textContent = brancoCount;
+  var badge = document.getElementById('final-feedback-badge');
+  if (pct >= 85) { badge.textContent = '🏆 Nível Ouro: Domínio pleno do Tema 03!'; badge.style.color = 'var(--ok)'; }
+  else if (pct >= 65) { badge.textContent = '👏 Nível Prata: Bom rendimento! Revise os pontos com erro.'; badge.style.color = 'var(--accent)'; }
+  else { badge.textContent = '📖 Nível Bronze: Recomenda-se reler o Guia Rápido e refazer o desafio.'; badge.style.color = 'var(--no)'; }
+  var repText = '====================================================\n';
+  repText += 'RELATÓRIO OFICIAL: DESAFIO TEMA 03 (15 QUESTÕES)\n';
+  repText += 'Data: ' + new Date().toLocaleString('pt-BR') + '\n';
+  repText += 'Acertos: ' + corretCount + ' | Erros: ' + erradoCount + ' | Em branco: ' + brancoCount + '\n';
+  repText += 'Aproveitamento: ' + pct + '% • Pontuação: ' + score + ' pts\n';
+  repText += '----------------------------------------------------\n';
+  DATABASE.forEach(function(q, i){
+    var ua = userAnswers[i];
+    var status;
+    if (ua === undefined) status = '[BRANCO]';
+    else if (ua.status === 'ok') status = '[ACERTO]';
+    else status = '[ERRO]';
+    var tipo = q.badge.split('•')[0].trim();
+    repText += 'Q' + (i + 1).toString().padStart(2, '0') + ': ' + status + ' — ' + tipo + '\n';
+    if (ua && ua.resposta) {
+      repText += '      Resposta dada: ' + String(ua.resposta).substring(0, 120) + '\n';
+    }
+  });
+  repText += '====================================================';
+  document.getElementById('report-copy-box').value = repText;
+}
+
+document.getElementById('btn-copy-rep').addEventListener('click', function(){
+  var box = document.getElementById('report-copy-box');
+  var btn = document.getElementById('btn-copy-rep');
+  box.select();
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(box.value).then(function(){
+      btn.textContent = '✅ Copiado com Sucesso!';
+      setTimeout(function(){ btn.textContent = '📋 Copiar Resumo'; }, 2000);
+    }).catch(function(){
+      try { document.execCommand('copy'); btn.textContent = '✅ Copiado!';
+        setTimeout(function(){ btn.textContent = '📋 Copiar Resumo'; }, 2000); } catch(e){}
+    });
+  } else {
+    try {
+      document.execCommand('copy');
+      btn.textContent = '✅ Copiado com Sucesso!';
+      setTimeout(function(){ btn.textContent = '📋 Copiar Resumo'; }, 2000);
+    } catch(e){
+      alert('Selecione o texto manualmente (Ctrl+A / Ctrl+C).');
+    }
+  }
+});
+
+function escapeHTML(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>

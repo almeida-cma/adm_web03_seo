@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Tema 03 • SEO Técnico, On-page e Monitoramento — Guia Rápido</title>
+<style>
+  :root{
+    --bg:#0b1220; --surface:#151f36; --surface-2:#1c2a44;
+    --primary:#38bdf8; --primary-dark:#0284c7; --accent:#f59e0b;
+    --purple:#8b5cf6; --pink:#ec4899; --ok:#10b981; --no:#ef4444;
+    --text:#f8fafc; --text-muted:#cbd5e1; --border:#2a3854;
+    --radius:16px; --trans:all .2s ease;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:radial-gradient(circle at 10% 12%,#1e1b4b 0%,var(--bg) 65%);
+    color:var(--text);min-height:100vh;line-height:1.6;padding:20px 14px 80px;}
+  .container{max-width:900px;margin:0 auto;}
+  .header{background:linear-gradient(135deg,#4c1d95 0%,#0369a1 45%,#0284c7 100%);
+    border-radius:var(--radius);padding:28px 22px;text-align:center;
+    box-shadow:0 12px 35px rgba(0,0,0,.4);margin-bottom:18px;}
+  .header h1{font-size:clamp(1.3rem,3.5vw,1.7rem);font-weight:900;letter-spacing:-.5px;
+    color:#fff;margin-bottom:6px;}
+  .header h1 span{color:#fef08a;}
+  .header p{color:#e0f2fe;font-size:.9rem;max-width:680px;margin:0 auto;}
+  .header .aviso{margin-top:12px;font-size:.76rem;color:#fef08a;opacity:.9;}
+  .tabs-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scrollbar-width:thin;}
+  .tab-btn{background:var(--surface);color:var(--text-muted);border:1px solid var(--border);
+    padding:9px 14px;border-radius:30px;font-size:.78rem;font-weight:700;
+    cursor:pointer;white-space:nowrap;transition:var(--trans);font-family:inherit;}
+  .tab-btn:hover{color:#fff;background:var(--surface-2);}
+  .tab-btn.active{background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;
+    border-color:var(--primary);box-shadow:0 0 12px rgba(56,189,248,.4);}
+  .tab-content{display:none;animation:fade .25s ease;}
+  .tab-content.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+  .card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);
+    padding:22px 20px;margin-bottom:16px;box-shadow:0 8px 22px rgba(0,0,0,.3);}
+  .card h2{font-size:1.15rem;color:#fff;margin-bottom:12px;display:flex;align-items:center;
+    gap:10px;border-left:5px solid var(--primary);padding-left:12px;line-height:1.35;}
+  .card h3{font-size:.92rem;color:var(--primary);margin:16px 0 6px;display:flex;align-items:center;gap:6px;}
+  .card h3:first-of-type{margin-top:0;}
+  .card p{color:var(--text-muted);font-size:.9rem;margin-bottom:8px;}
+  .card p strong{color:#fff;}
+  .card ul{padding-left:20px;color:var(--text-muted);font-size:.88rem;line-height:1.7;margin-bottom:8px;}
+  .card li strong{color:#fff;}
+  .bloco{background:#0f182c;border:1px solid var(--border);border-left:4px solid var(--primary);
+    border-radius:10px;padding:14px 16px;margin:10px 0;}
+  .bloco.oque{border-left-color:var(--primary);}
+  .bloco.porque{border-left-color:var(--accent);}
+  .bloco.exemplo{border-left-color:var(--ok);}
+  .bloco .tag{font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.5px;
+    display:block;margin-bottom:6px;}
+  .bloco.oque .tag{color:var(--primary);}
+  .bloco.porque .tag{color:var(--accent);}
+  .bloco.exemplo .tag{color:var(--ok);}
+  .bloco p,.bloco ul{font-size:.86rem;color:var(--text-muted);margin-bottom:4px;}
+  .bloco p:last-child,.bloco ul:last-child{margin-bottom:0;}
+  .bloco strong{color:#fff;}
+  .mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0;}
+  .mini{background:#0f182c;border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
+  .mini strong{font-size:.84rem;color:#fff;display:block;margin-bottom:2px;}
+  .mini small{font-size:.76rem;color:var(--text-muted);line-height:1.4;display:block;}
+  .callout{background:rgba(56,189,248,.1);border-left:4px solid var(--primary);
+    border-radius:8px;padding:10px 14px;font-size:.84rem;color:#e0f2fe;
+    line-height:1.6;margin:10px 0;}
+  .callout strong{color:#fff;}
+  .callout.aviso{background:rgba(245,158,11,.1);border-left-color:var(--accent);color:#fef3c7;}
+  .callout.exemplo{background:rgba(16,185,129,.1);border-left-color:var(--ok);color:#d1fae5;}
+  .code-block{background:#060911;border:1px solid var(--border);border-radius:10px;
+    padding:14px 16px;margin:10px 0;font-family:'Courier New',monospace;font-size:.82rem;
+    color:#e2e8f0;line-height:1.55;overflow-x:auto;white-space:pre;}
+  .code-block .t{color:#38bdf8;}
+  .code-block .a{color:#a78bfa;}
+  .code-block .v{color:#fbbf24;}
+  .code-block .c{color:#64748b;font-style:italic;}
+  .links-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .link-lab{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.12);
+    border:1px solid var(--ok);color:#d1fae5;padding:6px 14px;border-radius:20px;
+    font-size:.78rem;font-weight:800;text-decoration:none;transition:var(--trans);}
+  .link-lab:hover{background:rgba(16,185,129,.25);color:#fff;}
+  .link-ext{display:inline-flex;align-items:center;gap:6px;background:rgba(56,189,248,.12);
+    border:1px solid var(--primary);color:#e0f2fe;padding:6px 14px;border-radius:20px;
+    font-size:.78rem;font-weight:800;text-decoration:none;transition:var(--trans);}
+  .link-ext:hover{background:rgba(56,189,248,.25);color:#fff;}
+  .tabela{width:100%;border-collapse:collapse;margin:10px 0;font-size:.84rem;}
+  .tabela th{background:#0f182c;color:var(--primary);text-align:left;padding:8px 10px;
+    border-bottom:2px solid var(--border);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;}
+  .tabela td{padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-muted);vertical-align:top;}
+  .tabela td strong{color:#fff;}
+  .tabela tr:last-child td{border-bottom:none;}
+  .footer-card{background:var(--surface);border-radius:var(--radius);padding:20px;
+    margin-top:20px;text-align:center;border:2px solid var(--border);}
+  .footer-card h4{font-size:.9rem;color:#fff;margin-bottom:8px;}
+  .footer-card p{font-size:.82rem;color:var(--text-muted);margin-bottom:12px;}
+  .footer-acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .footer-card a{display:inline-flex;align-items:center;gap:8px;background:#0f182c;
+    border:1px solid var(--primary);padding:10px 18px;border-radius:10px;
+    color:var(--text);text-decoration:none;font-size:.84rem;font-weight:700;transition:var(--trans);}
+  .footer-card a:hover{background:#0c2a45;border-color:#38bdf8;}
+  .footer-card a.sec{border-color:var(--ok);}
+  .footer-card a.sec:hover{background:#0d1e1b;border-color:#34d399;}
+  @media (max-width:600px){
+    .card{padding:16px 14px;}
+    .card h2{font-size:1rem;}
+    .code-block{font-size:.74rem;}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <h1>📚 Tema <span>03</span> • SEO Técnico e Infraestrutura</h1>
+    <p>Onde o SEO mora: fora do código, dentro do HTML e nas ferramentas. Guia de consulta com 6 abas.</p>
+    <div class="aviso">⏱️ Leitura completa: ~12 min • Base: material do professor + apostila Proz • Depois, pratique nos Labs comparativos.</div>
+  </header>
+
+  <nav class="tabs-nav">
+    <button class="tab-btn active" data-aba="aba-infra">🔧 1. Infraestrutura</button>
+    <button class="tab-btn" data-aba="aba-onpage">📄 2. On-page</button>
+    <button class="tab-btn" data-aba="aba-ferramentas">📊 3. Ferramentas</button>
+    <button class="tab-btn" data-aba="aba-dist">🗺️ 4. Distribuição</button>
+    <button class="tab-btn" data-aba="aba-github">🚀 5. GitHub Pages</button>
+    <button class="tab-btn" data-aba="aba-gloss">📖 6. Glossário</button>
+  </nav>
+
+  <!-- ABA 1 — INFRAESTRUTURA -->
+  <div id="aba-infra" class="tab-content active">
+    <section class="card">
+      <h2>🔧 SEO Técnico e Infraestrutura (fora do código)</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>Configurações que ficam <strong>na hospedagem, na raiz do domínio ou em ferramentas externas</strong>. Não estão dentro do HTML das páginas — mas sem elas, o Google pode nem descobrir o site.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Por que importa</span>
+        <p>HTML bem feito não resolve nada se o robô não consegue rastrear. Site rápido não resolve nada se o HTTPS está quebrado. Boa parte do "meu site não aparece no Google" é problema de infraestrutura, não de conteúdo.</p>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Os 9 recursos essenciais</span>
+        <table class="tabela">
+          <thead><tr><th>Recurso</th><th>Finalidade</th></tr></thead>
+          <tbody>
+            <tr><td><strong>robots.txt</strong></td><td>Orienta os robôs sobre quais áreas podem rastrear.</td></tr>
+            <tr><td><strong>sitemap.xml</strong></td><td>Informa aos buscadores quais páginas devem ser descobertas.</td></tr>
+            <tr><td><strong>HTTPS/SSL</strong></td><td>Garante conexão segura.</td></tr>
+            <tr><td><strong>Redirecionamentos 301</strong></td><td>Direcionam URLs antigas para novas.</td></tr>
+            <tr><td><strong>DNS e domínio</strong></td><td>Configuram a disponibilidade e resolução do domínio.</td></tr>
+            <tr><td><strong>Compressão GZIP/Brotli</strong></td><td>Reduz o tamanho dos arquivos transferidos.</td></tr>
+            <tr><td><strong>Cache</strong></td><td>Melhora o desempenho de carregamento.</td></tr>
+            <tr><td><strong>CDN</strong></td><td>Distribui conteúdos por servidores geograficamente próximos.</td></tr>
+            <tr><td><strong>Cabeçalhos HTTP</strong></td><td>Controlam cache, segurança e indexação.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="code-block"><span class="c"># Exemplo: robots.txt na raiz do domínio</span>
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /carrinho
+
+<span class="c"># Sitemap (declara onde está)</span>
+Sitemap: https://meusite.com/sitemap.xml</div>
+      <div class="callout">
+        <strong>Regra prática:</strong> se o robô não descobre, nada mais importa. Robots.txt e sitemap.xml são a dupla mais importante da infraestrutura.
+      </div>
+      <div class="links-row">
+        <a href="lab.html#lab01" class="link-lab">🧪 Lab 01 (Landing COM SEO)</a>
+        <a href="lab.html#lab02" class="link-lab">🧪 Lab 02 (Landing SEM SEO)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 2 — ON-PAGE -->
+  <div id="aba-onpage" class="tab-content">
+    <section class="card">
+      <h2>📄 SEO On-page (dentro do código HTML)</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>Tudo o que precisa estar <strong>dentro da página HTML</strong> para o buscador entender o conteúdo e para o usuário encontrar o que procura.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Por que importa</span>
+        <p>É aqui que o desenvolvedor atua diretamente. Título ruim = CTR baixo. Sem meta description = snippet feio no Google. Imagem sem alt = invisível no Google Imagens.</p>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Os 9 elementos on-page</span>
+        <table class="tabela">
+          <thead><tr><th>Elemento</th><th>Exemplo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Title</strong></td><td>Título da página nos resultados de busca.</td></tr>
+            <tr><td><strong>Meta description</strong></td><td>Descrição apresentada nos resultados.</td></tr>
+            <tr><td><strong>Headings</strong></td><td>Hierarquia H1, H2 e H3.</td></tr>
+            <tr><td><strong>URLs amigáveis</strong></td><td>/cursos/programacao</td></tr>
+            <tr><td><strong>Alt de imagens</strong></td><td>Descrição textual das imagens.</td></tr>
+            <tr><td><strong>Canonical</strong></td><td>Identifica a URL preferencial.</td></tr>
+            <tr><td><strong>Dados estruturados</strong></td><td>Schema.org em JSON-LD.</td></tr>
+            <tr><td><strong>Links internos</strong></td><td>Conectam conteúdos do próprio site.</td></tr>
+            <tr><td><strong>Conteúdo semântico</strong></td><td>Textos relevantes e organizados.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="code-block"><span class="c">&lt;!-- Exemplo de head bem configurado para SEO --&gt;</span>
+<span class="t">&lt;head&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a">charset</span>=<span class="v">"UTF-8"</span><span class="t">&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a">name</span>=<span class="v">"viewport"</span> <span class="a">content</span>=<span class="v">"width=device-width, initial-scale=1.0"</span><span class="t">&gt;</span>
+
+  <span class="t">&lt;title&gt;</span>Curso de Programação | ByteHub<span class="t">&lt;/title&gt;</span>
+
+  <span class="t">&lt;meta</span> <span class="a">name</span>=<span class="v">"description"</span>
+        <span class="a">content</span>=<span class="v">"Aprenda programação com projetos práticos."</span><span class="t">&gt;</span>
+
+  <span class="t">&lt;link</span> <span class="a">rel</span>=<span class="v">"canonical"</span>
+        <span class="a">href</span>=<span class="v">"https://bytehub.top/cursos/programacao"</span><span class="t">&gt;</span>
+
+  <span class="t">&lt;meta</span> <span class="a">name</span>=<span class="v">"robots"</span>
+        <span class="a">content</span>=<span class="v">"index, follow"</span><span class="t">&gt;</span>
+
+  <span class="t">&lt;script</span> <span class="a">type</span>=<span class="v">"application/ld+json"</span><span class="t">&gt;</span>
+  {
+    <span class="a">"@context"</span>: <span class="v">"https://schema.org"</span>,
+    <span class="a">"@type"</span>: <span class="v">"Course"</span>,
+    <span class="a">"name"</span>: <span class="v">"Curso de Programação"</span>,
+    <span class="a">"provider"</span>: { <span class="a">"@type"</span>: <span class="v">"Organization"</span>, <span class="a">"name"</span>: <span class="v">"ByteHub"</span> }
+  }
+  <span class="t">&lt;/script&gt;</span>
+<span class="t">&lt;/head&gt;</span></div>
+      <div class="callout exemplo">
+        <strong>Regra de ouro do title:</strong> cada página tem um único title, entre 50 e 60 caracteres, com a palavra-chave principal no início. Genérico ("Home | Site") é desperdício de oportunidade.
+      </div>
+      <div class="callout aviso">
+        <strong>Alt de imagem não é decoração:</strong> é a descrição textual que o Google usa para indexar imagens e o leitor de tela usa para pessoas cegas. Vazio quando a imagem é puramente decorativa; descritivo quando carrega informação.
+      </div>
+      <div class="links-row">
+        <a href="lab.html#lab01" class="link-lab">🧪 Lab 01 (Landing COM SEO)</a>
+        <a href="lab.html#lab02" class="link-lab">🧪 Lab 02 (Landing SEM SEO)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 3 — FERRAMENTAS -->
+  <div id="aba-ferramentas" class="tab-content">
+    <section class="card">
+      <h2>📊 SEO Externo e Monitoramento (ferramentas)</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>Serviços que ajudam a acompanhar <strong>como o Google encontra, interpreta e apresenta</strong> o site. Não otimizam nada — mas mostram o que precisa ser otimizado.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Por que importa</span>
+        <p>Sem monitoramento você otimiza no escuro. Search Console mostra que 40 páginas estão com erro 404 e você descobre só quando a queda de tráfego chega.</p>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">As 3 ferramentas principais</span>
+        <div class="mini-grid">
+          <div class="mini">
+            <strong>Google Search Console</strong>
+            <small>Acompanha indexação, erros, desempenho nas pesquisas e problemas técnicos.</small>
+          </div>
+          <div class="mini">
+            <strong>Google Analytics 4</strong>
+            <small>Analisa visitantes, origens de tráfego, comportamento e conversões.</small>
+          </div>
+          <div class="mini">
+            <strong>PageSpeed Insights</strong>
+            <small>Avalia desempenho, experiência e Core Web Vitals.</small>
+          </div>
+        </div>
+      </div>
+      <div class="callout aviso">
+        <strong>O que PageSpeed realmente mede:</strong> desempenho de carregamento (LCP, INP, CLS). O score numérico grande da ferramenta é de <em>performance</em>, não de "SEO". A ferramenta <em>também</em> lista checagens de SEO (meta description ausente, links não rastreáveis, título inadequado), mas em seção separada. Confundir "score 95" com "SEO nota 10" é o erro mais comum de quem começa.
+      </div>
+      <div class="links-row">
+        <a href="https://search.google.com/search-console/" target="_blank" rel="noopener" class="link-ext">🔗 Search Console</a>
+        <a href="https://analytics.google.com/" target="_blank" rel="noopener" class="link-ext">🔗 Analytics</a>
+        <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener" class="link-ext">🔗 PageSpeed Insights</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 4 — DISTRIBUIÇÃO -->
+  <div id="aba-dist" class="tab-content">
+    <section class="card">
+      <h2>🗺️ Como visualizar a distribuição do SEO</h2>
+      <div class="bloco oque">
+        <span class="tag">Visão geral</span>
+        <p>O SEO não mora num único arquivo. Ele se distribui em três camadas:</p>
+        <div class="code-block" style="color:#e2e8f0;"><span style="color:#38bdf8;font-weight:bold;">SITE / APLICAÇÃO WEB</span>
+│
+├─ <span style="color:#a78bfa;font-weight:bold;">HTML, CSS, JavaScript e conteúdo</span>
+│
+├─ <span style="color:#fbbf24;font-weight:bold;">Hospedagem</span>
+│   robots.txt, sitemap, SSL, cache,
+│   redirecionamentos e CDN
+│
+└─ <span style="color:#10b981;font-weight:bold;">Código</span>
+    Metadados, semântica, conteúdo,
+    links e Schema.org
+
+       ▼
+
+<span style="color:#ec4899;font-weight:bold;">BUSCADORES E FERRAMENTAS</span>
+Googlebot, Search Console, Analytics
+e PageSpeed</div>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Por que importa</span>
+        <p>Quando alguém pergunta "quem faz SEO?", a resposta correta é: <strong>o desenvolvedor faz on-page, a infraestrutura faz técnico, e o marketing faz estratégico</strong>. Nenhum sozinho resolve.</p>
+      </div>
+      <div class="callout">
+        <strong>As três frentes complementares:</strong>
+        <ul style="margin-top:6px;padding-left:20px;">
+          <li><strong>SEO técnico:</strong> infraestrutura + otimização de performance + arquivos de raiz.</li>
+          <li><strong>SEO on-page:</strong> metadados, semântica, conteúdo, links internos, Schema.</li>
+          <li><strong>SEO estratégico:</strong> conteúdo, autoridade, relevância, monitoramento contínuo.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 5 — GITHUB PAGES -->
+  <div id="aba-github" class="tab-content">
+    <section class="card">
+      <h2>🚀 SEO em aplicações publicadas no GitHub Pages</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>O GitHub Pages hospeda sites estáticos gratuitos. Você não tem painel de hospedagem tradicional — mas <strong>consegue implementar boa parte do SEO técnico</strong> usando arquivos na raiz do repositório e configurações no HTML.</p>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">O que dá para fazer no GitHub Pages</span>
+        <table class="tabela">
+          <thead><tr><th>Recurso</th><th>Como fazer</th></tr></thead>
+          <tbody>
+            <tr><td><strong>robots.txt</strong></td><td>Arquivo na raiz do repositório.</td></tr>
+            <tr><td><strong>sitemap.xml</strong></td><td>Arquivo na raiz do repositório.</td></tr>
+            <tr><td><strong>Metadados</strong></td><td>Configuração no HTML (title, description, canonical).</td></tr>
+            <tr><td><strong>Schema.org</strong></td><td>Script JSON-LD dentro do head.</td></tr>
+            <tr><td><strong>Search Console</strong></td><td>Cadastro e validação do domínio (via meta tag ou DNS).</td></tr>
+            <tr><td><strong>Analytics</strong></td><td>Instalação de script de acompanhamento no HTML.</td></tr>
+            <tr><td><strong>HTTPS</strong></td><td>O GitHub Pages já fornece automaticamente.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">O que NÃO dá para fazer</span>
+        <ul>
+          <li><strong>Redirecionamentos 301 no servidor:</strong> GitHub Pages não permite configurar redirecionamentos via servidor — precisa de workaround (HTML meta refresh ou proxy).</li>
+          <li><strong>Cache customizado:</strong> headers de cache são definidos pelo GitHub, não personalizáveis.</li>
+          <li><strong>Compressão Brotli customizada:</strong> o GitHub aplica o que considera padrão.</li>
+          <li><strong>CDN customizada:</strong> o GitHub usa o próprio CDN (Fastly) — funciona bem, mas não é configurável.</li>
+          <li><strong>Regras de rewrite:</strong> não há .htaccess no GitHub Pages.</li>
+        </ul>
+      </div>
+      <div class="callout exemplo">
+        <strong>Para projetos de estudante, GitHub Pages é suficiente:</strong> dá para demonstrar todas as boas práticas de SEO on-page e a maior parte do técnico (robots, sitemap, HTTPS). O que fica de fora (redirecionamento 301, cache custom) é conteúdo para quando migrar para hospedagem tradicional.
+      </div>
+      <div class="callout aviso">
+        <strong>Estrutura recomendada:</strong> coloque <code style="background:#0f182c;padding:1px 6px;border-radius:4px;color:#38bdf8;">robots.txt</code> e <code style="background:#0f182c;padding:1px 6px;border-radius:4px;color:#38bdf8;">sitemap.xml</code> na raiz do repositório (não dentro de subpastas) para que sejam servidos em <code style="background:#0f182c;padding:1px 6px;border-radius:4px;color:#38bdf8;">usuario.github.io/robots.txt</code>.
+      </div>
+      <div class="links-row">
+        <a href="lab.html#guia" class="link-lab">🧪 Guia de comparação PageSpeed (Labs 01 e 02)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 6 — GLOSSÁRIO -->
+  <div id="aba-gloss" class="tab-content">
+    <section class="card">
+      <h2>📖 Glossário rápido — 15 termos do Tema 03</h2>
+      <div class="bloco oque">
+        <span class="tag">Consulta</span>
+        <table class="tabela">
+          <thead><tr><th>Termo</th><th>Definição</th></tr></thead>
+          <tbody>
+            <tr><td><strong>SEO</strong></td><td>Search Engine Optimization — otimização para buscadores.</td></tr>
+            <tr><td><strong>Googlebot</strong></td><td>Robô do Google que rastreia e indexa páginas.</td></tr>
+            <tr><td><strong>Indexação</strong></td><td>Processo pelo qual o Google armazena o conteúdo de uma página.</td></tr>
+            <tr><td><strong>Rastreamento</strong></td><td>Descoberta de páginas pelo Googlebot via links e sitemaps.</td></tr>
+            <tr><td><strong>robots.txt</strong></td><td>Arquivo que diz ao robô o que rastrear e o que não.</td></tr>
+            <tr><td><strong>sitemap.xml</strong></td><td>Lista de páginas do site para facilitar descoberta.</td></tr>
+            <tr><td><strong>HTTPS/SSL</strong></td><td>Protocolo de conexão segura; fator de ranking.</td></tr>
+            <tr><td><strong>301</strong></td><td>Redirecionamento permanente — preserva autoridade da URL.</td></tr>
+            <tr><td><strong>Canonical</strong></td><td>Tag que aponta a URL preferencial de um conteúdo.</td></tr>
+            <tr><td><strong>Schema.org</strong></td><td>Vocabulário de dados estruturados usado pelo Google.</td></tr>
+            <tr><td><strong>Core Web Vitals</strong></td><td>Métricas de experiência: LCP, INP, CLS.</td></tr>
+            <tr><td><strong>LCP</strong></td><td>Largest Contentful Paint — tempo do maior elemento visível.</td></tr>
+            <tr><td><strong>INP</strong></td><td>Interaction to Next Paint — latência das interações.</td></tr>
+            <tr><td><strong>CLS</strong></td><td>Cumulative Layout Shift — estabilidade visual (mede "pulos" de layout).</td></tr>
+            <tr><td><strong>CDN</strong></td><td>Content Delivery Network — distribuição por servidores próximos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- CTA FINAL -->
+  <div class="footer-card">
+    <h4>🚀 Pronto para praticar?</h4>
+    <p>Você viu a teoria do Tema 03. Agora compare duas landing pages nas Labs e teste seus conhecimentos no desafio.</p>
+    <div class="footer-acoes">
+      <a href="lab.html" target="_blank" class="sec">🧪 Abrir Laboratórios Comparativos</a>
+      <a href="atividades.html" target="_blank">🎮 Abrir Desafio (15 Questões)</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function ativarAba(id){
+  var btn = document.querySelector('.tab-btn[data-aba="' + id + '"]');
+  var alvo = document.getElementById(id);
+  if(!btn || !alvo) return false;
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.tab-content').forEach(function(c){ c.classList.remove('active'); });
+  btn.classList.add('active');
+  alvo.classList.add('active');
+  return true;
+}
+
+function navegarAba(id, atualizarHash){
+  if(!ativarAba(id)) return;
+  if(atualizarHash && history.pushState){ history.pushState({aba:id}, '', '#' + id); }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){ navegarAba(btn.dataset.aba, true); });
+});
+
+window.addEventListener('popstate', function(e){
+  var id = (e.state && e.state.aba) || (window.location.hash ? window.location.hash.substring(1) : 'aba-infra');
+  ativarAba(id || 'aba-infra');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+window.addEventListener('DOMContentLoaded', function(){
+  if(window.location.hash){
+    var id = window.location.hash.substring(1);
+    ativarAba(id);
+    if(history.replaceState){ history.replaceState({aba:id}, '', '#' + id); }
+  } else if(history.replaceState){
+    history.replaceState({aba:'aba-infra'}, '', '#' + 'aba-infra');
+  }
+});
+</script>
+</body>
+</html>

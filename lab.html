@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💻 Laboratórios Comparativos • Tema 03 — Landing SEO × Sem SEO</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  background:linear-gradient(135deg,#0a0f1e 0%,#1e1b4b 55%,#0c4a6e 100%);
+  min-height:100vh;padding:24px 16px 80px;color:#1e293b;}
+.container{max-width:1100px;margin:0 auto;}
+.header{text-align:center;margin-bottom:24px;padding:32px 20px;background:#fff;
+  border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.45);}
+.header h1{font-size:1.8rem;color:#0f172a;margin-bottom:8px;}
+.header h1 span{color:#0284c7;}
+.header p{color:#64748b;font-size:.94rem;max-width:760px;margin:0 auto;line-height:1.55;}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;}
+.badges span{background:#0284c7;color:#fff;padding:4px 14px;border-radius:30px;
+  font-weight:700;font-size:.72rem;letter-spacing:.5px;}
+.badges span.roxo{background:#7c3aed;}
+.badges span.verde{background:#10b981;}
+.badges span.vermelho{background:#dc2626;}
+.aviso-topo{background:#fef3c7;border-left:6px solid #f59e0b;border-radius:14px;
+  padding:16px 22px;margin-bottom:24px;box-shadow:0 4px 14px rgba(0,0,0,.1);
+  font-size:.86rem;color:#78350f;line-height:1.65;}
+.aviso-topo strong{color:#78350f;}
+.lab{background:#fff;border-radius:20px;padding:28px;margin-bottom:24px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);scroll-margin-top:20px;position:relative;}
+.lab.bom{border-top:6px solid #10b981;}
+.lab.ruim{border-top:6px solid #dc2626;}
+.lab-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;
+  padding-bottom:14px;border-bottom:2px solid #f1f5f9;}
+.lab-num{color:#fff;padding:4px 12px;border-radius:8px;
+  font-size:.72rem;font-weight:900;letter-spacing:.5px;}
+.lab.bom .lab-num{background:#10b981;}
+.lab.ruim .lab-num{background:#dc2626;}
+.lab-head h2{font-size:1.3rem;color:#0f172a;flex:1;min-width:200px;}
+.lab-head .categoria{font-size:.68rem;background:#f0f9ff;color:#0284c7;
+  padding:3px 10px;border-radius:20px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;}
+.lab p.desc{color:#64748b;font-size:.9rem;line-height:1.6;margin-bottom:14px;}
+.lab-actions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.lab-actions button{background:#f8fafc;border:1px solid #cbd5e1;color:#475569;
+  padding:6px 14px;border-radius:6px;font-size:.75rem;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:.2s;}
+.lab-actions button:hover{background:#0284c7;color:#fff;border-color:#0284c7;}
+.code-box{background:#0f172a;border-radius:12px;padding:16px 18px;margin-bottom:14px;
+  overflow-x:auto;max-height:500px;overflow-y:auto;display:none;}
+.code-box.show{display:block;}
+.code-box pre{color:#e2e8f0;font-family:'Courier New',monospace;font-size:.76rem;
+  line-height:1.55;white-space:pre;margin:0;}
+.code-box::-webkit-scrollbar{width:8px;height:8px;}
+.code-box::-webkit-scrollbar-thumb{background:#334155;border-radius:4px;}
+.preview-frame{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:12px;
+  padding:8px;margin-bottom:14px;overflow:hidden;display:none;}
+.preview-frame.show{display:block;}
+.preview-frame iframe{width:100%;min-height:520px;border:none;border-radius:8px;background:#fff;}
+.diferencas{background:#f0f9ff;border-left:5px solid #0284c7;border-radius:10px;
+  padding:14px 18px;font-size:.86rem;color:#334155;line-height:1.7;}
+.diferencas h4{font-size:.78rem;color:#0369a1;text-transform:uppercase;
+  letter-spacing:.5px;margin-bottom:8px;font-weight:900;}
+.diferencas ul{padding-left:20px;margin-bottom:8px;}
+.diferencas li{margin-bottom:5px;}
+.diferencas li.bom{color:#15803d;font-weight:600;}
+.diferencas li.ruim{color:#dc2626;font-weight:600;}
+.diferencas .observar{background:#fff;border-radius:8px;padding:10px 14px;margin-top:10px;
+  border-left:3px solid #f59e0b;font-size:.83rem;color:#78350f;}
+.diferencas .observar h5{font-size:.74rem;color:#92400e;text-transform:uppercase;
+  letter-spacing:.5px;margin-bottom:6px;font-weight:900;}
+.guia{background:#fff;border-radius:20px;padding:28px;margin-bottom:24px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);border-top:6px solid #7c3aed;}
+.guia h2{font-size:1.3rem;color:#0f172a;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.guia p.desc{color:#64748b;font-size:.9rem;line-height:1.6;margin-bottom:16px;}
+.guia .passo{background:#f8fafc;border-left:4px solid #7c3aed;border-radius:8px;
+  padding:12px 18px;margin-bottom:10px;font-size:.88rem;color:#334155;line-height:1.7;}
+.guia .passo strong{color:#5b21b6;}
+.guia .passo .num{display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;background:#7c3aed;color:#fff;border-radius:50%;
+  font-weight:900;font-size:.75rem;margin-right:8px;flex-shrink:0;}
+.guia .alerta{background:#fee2e2;border-left:4px solid #dc2626;border-radius:8px;
+  padding:12px 18px;margin-top:14px;font-size:.86rem;color:#7f1d1d;line-height:1.65;}
+.guia .alerta strong{color:#991b1b;}
+.guia table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.82rem;}
+.guia th{background:#f0f9ff;color:#0369a1;text-align:left;padding:8px 10px;
+  border-bottom:2px solid #bfdbfe;font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;}
+.guia td{padding:8px 10px;border-bottom:1px solid #e2e8f0;color:#475569;vertical-align:top;}
+.guia td strong{color:#0f172a;}
+.guia tr.bom td{background:#f0fdf4;}
+.guia tr.ruim td{background:#fef2f2;}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:#16a34a;color:#fff;padding:12px 24px;border-radius:30px;font-weight:800;
+  font-size:.88rem;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .3s;z-index:999;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+code{background:#e2e8f0;color:#0369a1;padding:2px 6px;border-radius:4px;font-family:'Courier New',monospace;font-size:.88em;font-weight:bold;}
+@media (max-width:720px){
+  .lab{padding:18px 14px;}
+  .lab-head h2{font-size:1.1rem;}
+  .code-box{max-height:400px;}
+  .preview-frame iframe{min-height:560px;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <h1>💻 Laboratórios Comparativos <span>• Tema 03</span></h1>
+    <p>Duas landing pages da mesma marca hipotética (<strong>ByteHub Cursos</strong>) — uma com <strong>boas práticas SEO on-page</strong>, outra <strong>sem nenhuma</strong>. Compare lado a lado e depois rode as duas no PageSpeed Insights.</p>
+    <div class="badges">
+      <span class="verde">✅ Lab 01 — SEO correto</span>
+      <span class="vermelho">❌ Lab 02 — sem SEO</span>
+      <span class="roxo">📊 Lab 03 — Guia PSI</span>
+    </div>
+  </header>
+
+  <div class="aviso-topo">
+    <strong>⚠️ O que o PageSpeed Insights REALMENTE compara:</strong>
+    <br>
+    O score numérico grande da ferramenta mede <strong>desempenho de carregamento</strong> (Core Web Vitals: LCP, INP, CLS). As <strong>checagens de SEO</strong> ficam em uma seção separada, logo abaixo. Você verá <strong>diferenças grandes nas checagens de SEO</strong> (title ausente, meta description ausente, links não rastreáveis) e <strong>problemas claros de performance</strong> nos Labs abaixo (imagem sem width/height, CSS bloqueando render). Mas não espere "score verde → score vermelho" só por causa de meta description — o score é dominado por carregamento.
+  </div>
+
+  <main id="labs-container">
+
+    <!-- LAB 01 — COM SEO -->
+    <article class="lab bom" id="lab01">
+      <div class="lab-head">
+        <span class="lab-num">✅ LAB 01</span>
+        <h2>Landing page COM boas práticas de SEO on-page</h2>
+        <span class="categoria">SEO correto</span>
+      </div>
+      <p class="desc">Todos os 9 elementos on-page presentes: title descritivo (55 chars), meta description (155 chars), canonical, robots index/follow, hierarquia H1 → H2, URL amigável, alt descritivo, Schema.org em JSON-LD, links internos semânticos. A imagem tem <code>width</code>/<code>height</code> explícitos para evitar CLS, com <code>loading="eager"</code> na primeira (hero) e CSS inline para não bloquear render.</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab01')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab01')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab01')">📋 Copiar</button>
+        <button type="button" onclick="baixarLab('lab01')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab01">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+  &lt;!-- ✅ Title: 55 caracteres, palavra-chave no início --&gt;
+  &lt;title&gt;Curso de Programação com Projetos Práticos | ByteHub&lt;/title&gt;
+
+  &lt;!-- ✅ Meta description: 152 caracteres, chamada clara, palavra-chave --&gt;
+  &lt;meta name="description"
+        content="Aprenda programação do zero com projetos reais. Turmas pequenas, mentoria individual e certificado reconhecido. Inscreva-se no ByteHub."&gt;
+
+  &lt;!-- ✅ Canonical: URL preferencial --&gt;
+  &lt;link rel="canonical" href="https://bytehub.top/cursos/programacao"&gt;
+
+  &lt;!-- ✅ Robots: indexar e seguir links --&gt;
+  &lt;meta name="robots" content="index, follow"&gt;
+
+  &lt;!-- ✅ Open Graph (redes sociais) --&gt;
+  &lt;meta property="og:title" content="Curso de Programação com Projetos Práticos | ByteHub"&gt;
+  &lt;meta property="og:description" content="Aprenda programação do zero com projetos reais."&gt;
+  &lt;meta property="og:type" content="website"&gt;
+
+  &lt;!-- ✅ Schema.org em JSON-LD --&gt;
+  &lt;script type="application/ld+json"&gt;
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Curso de Programação com Projetos Práticos",
+    "description": "Aprenda programação do zero com projetos reais.",
+    "provider": {
+      "@type": "Organization",
+      "name": "ByteHub",
+      "url": "https://bytehub.top"
+    }
+  }
+  &lt;/script&gt;
+
+  &lt;!-- ✅ CSS inline: não bloqueia render (sem requisição externa) --&gt;
+  &lt;style&gt;
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Segoe UI',system-ui,sans-serif;color:#1e293b;line-height:1.6;background:#f8fafc;}
+    header{background:#fff;border-bottom:1px solid #e2e8f0;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:0 auto;}
+    header strong{font-size:1.15rem;color:#0284c7;}
+    header nav a{color:#475569;text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:600;}
+    header nav a:hover{color:#0284c7;}
+    .hero{max-width:1000px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;}
+    @media (max-width:700px){.hero{grid-template-columns:1fr;}}
+    .hero h1{font-size:2rem;color:#0f172a;line-height:1.2;margin-bottom:12px;letter-spacing:-.5px;}
+    .hero p.lead{font-size:1rem;color:#475569;margin-bottom:20px;}
+    .cta{display:inline-block;background:#0284c7;color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-weight:700;font-size:.95rem;}
+    .cta:hover{background:#0369a1;}
+    .cta-sec{display:inline-block;color:#0284c7;padding:12px 12px;text-decoration:none;font-weight:700;font-size:.9rem;margin-left:8px;}
+    .features{max-width:1000px;margin:0 auto;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+    .feature{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;}
+    .feature h2{font-size:1rem;color:#0f172a;margin-bottom:6px;}
+    .feature p{font-size:.85rem;color:#64748b;}
+    .hero-img{width:100%;height:auto;display:block;border-radius:12px;}
+    footer{max-width:1000px;margin:32px auto 0;padding:24px;border-top:1px solid #e2e8f0;text-align:center;font-size:.82rem;color:#64748b;}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;header&gt;
+    &lt;strong&gt;ByteHub Cursos&lt;/strong&gt;
+    &lt;nav&gt;
+      &lt;a href="/cursos"&gt;Cursos&lt;/a&gt;
+      &lt;a href="/sobre"&gt;Sobre&lt;/a&gt;
+      &lt;a href="/contato"&gt;Contato&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section class="hero"&gt;
+      &lt;div&gt;
+        &lt;!-- ✅ H1 único, com palavra-chave principal --&gt;
+        &lt;h1&gt;Aprenda programação com projetos práticos&lt;/h1&gt;
+        &lt;p class="lead"&gt;
+          Curso do zero ao avançado. Turmas pequenas, mentoria individual e
+          certificado reconhecido pelo mercado.
+        &lt;/p&gt;
+        &lt;a href="/inscricao" class="cta"&gt;Quero me inscrever&lt;/a&gt;
+        &lt;a href="/programa" class="cta-sec"&gt;Ver o programa completo →&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;div&gt;
+        &lt;!-- ✅ Imagem com width/height (evita CLS) + alt descritivo + loading=eager (primeira dobra) --&gt;
+        &lt;img src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'&gt;&lt;rect width='400' height='300' fill='%230284c7'/&gt;&lt;text x='50%25' y='50%25' fill='white' font-size='24' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif'&gt;Aluno programando&lt;/text&gt;&lt;/svg&gt;"
+             alt="Aluno programando em notebook na sala de aula do curso ByteHub"
+             width="400" height="300"
+             loading="eager"
+             class="hero-img"&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section class="features"&gt;
+      &lt;!-- ✅ Hierarquia H2 abaixo do H1 (não pula para H3) --&gt;
+      &lt;article class="feature"&gt;
+        &lt;h2&gt;Projetos reais&lt;/h2&gt;
+        &lt;p&gt;Você constrói 5 projetos do portfólio durante o curso.&lt;/p&gt;
+      &lt;/article&gt;
+      &lt;article class="feature"&gt;
+        &lt;h2&gt;Mentoria individual&lt;/h2&gt;
+        &lt;p&gt;Uma sessão 1 a 1 a cada quinze dias com um mentor.&lt;/p&gt;
+      &lt;/article&gt;
+      &lt;article class="feature"&gt;
+        &lt;h2&gt;Certificado reconhecido&lt;/h2&gt;
+        &lt;p&gt;Ao final, você recebe certificado válido em todo o país.&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;!-- ✅ Links internos semânticos (não "clique aqui") --&gt;
+    &lt;p&gt;ByteHub Cursos &mdash; &lt;a href="/termos"&gt;Termos de uso&lt;/a&gt; &bull; &lt;a href="/privacidade"&gt;Privacidade&lt;/a&gt;&lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab01"><iframe title="Preview LAB 01"></iframe></div>
+      <div class="diferencas">
+        <h4>✅ O que está presente</h4>
+        <ul>
+          <li class="bom">Title único, descritivo, 55 caracteres, palavra-chave no início</li>
+          <li class="bom">Meta description com 152 caracteres, chamada clara</li>
+          <li class="bom">Canonical aponta URL preferencial</li>
+          <li class="bom">Robots index, follow</li>
+          <li class="bom">Open Graph para redes sociais</li>
+          <li class="bom">Schema.org Course em JSON-LD</li>
+          <li class="bom">H1 único, seguido de H2 (sem pular níveis)</li>
+          <li class="bom">Imagem com width/height (evita CLS)</li>
+          <li class="bom">Alt descritivo (não "imagem.jpg")</li>
+          <li class="bom">CSS inline (não bloqueia render)</li>
+          <li class="bom">Links internos com texto semântico</li>
+          <li class="bom">lang="pt-BR" declarado</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no PageSpeed</h5>
+          <ul style="padding-left:20px;margin-top:6px;">
+            <li>Checagem de "Meta description": <strong>passa</strong></li>
+            <li>Checagem de "Links rastreáveis": <strong>passa</strong></li>
+            <li>Checagem de "Imagens com dimensões": <strong>passa</strong></li>
+            <li>CLS: <strong>próximo de zero</strong> (não pula layout)</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- LAB 02 — SEM SEO -->
+    <article class="lab ruim" id="lab02">
+      <div class="lab-head">
+        <span class="lab-num">❌ LAB 02</span>
+        <h2>Landing page SEM nenhuma boa prática de SEO on-page</h2>
+        <span class="categoria">Anti-padrão</span>
+      </div>
+      <p class="desc">Mesma landing page, IPHAN totalmente ignorado: title genérico ("Home"), meta description ausente, canonical ausente, robots ausente, sem OG, sem Schema, h1 repetido, imagem enorme sem width/height nem lazy, alt vazio, CSS externo em arquivo pesado (bloqueia render), texto dentro da imagem, links "clique aqui". O PageSpeed vai marcar cada um desses pontos em vermelho.</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab02')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab02')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab02')">📋 Copiar</button>
+        <button type="button" onclick="baixarLab('lab02')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab02">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+
+  &lt;!-- ❌ Title genérico, sem palavra-chave, sem marca --&gt;
+  &lt;title&gt;Home&lt;/title&gt;
+
+  &lt;!-- ❌ Meta description AUSENTE --&gt;
+  &lt;!-- ❌ Canonical AUSENTE --&gt;
+  &lt;!-- ❌ Robots meta AUSENTE --&gt;
+  &lt;!-- ❌ Open Graph AUSENTE --&gt;
+  &lt;!-- ❌ Schema.org AUSENTE --&gt;
+  &lt;!-- ❌ Sem `lang` no html (acessibilidade + SEO) --&gt;
+
+  &lt;!-- ❌ CSS externo "pesado" que bloqueia renderização.
+       Simulamos com um link para uma folha fictícia de 300KB. --&gt;
+  &lt;link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900|Open+Sans:300,400,600,700|Lato:300,400,700|Montserrat:300,400,500,700,900|Poppins:300,400,500,700,900"&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+
+  &lt;!-- ❌ JS externo bloqueante no head --&gt;
+  &lt;script src="https://cdn.example.com/analytics.js"&gt;&lt;/script&gt;
+  &lt;script src="https://cdn.example.com/vendor.js"&gt;&lt;/script&gt;
+
+  &lt;style&gt;
+    body{font-family:Arial,sans-serif;color:#333;background:#fff;margin:0;}
+    .header{padding:16px;background:#f4f4f4;text-align:center;}
+    .header b{font-size:20px;}
+    .hero{padding:20px;}
+    .hero-img{width:1600px;height:1200px;}
+    .cta{background:blue;color:white;padding:12px 24px;text-decoration:none;display:inline-block;}
+    .feature{padding:16px;border:1px solid #ccc;margin:8px;}
+    .footer{padding:16px;text-align:center;background:#eee;font-size:12px;}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;div class="header"&gt;
+    &lt;b&gt;ByteHub Cursos&lt;/b&gt;
+    &lt;a href="/cursos"&gt;clique aqui&lt;/a&gt;
+    &lt;a href="/sobre"&gt;clique aqui&lt;/a&gt;
+    &lt;a href="/contato"&gt;saiba mais&lt;/a&gt;
+  &lt;/div&gt;
+
+  &lt;div class="hero"&gt;
+    &lt;!-- ❌ h1 repetido 3 vezes, todos iguais --&gt;
+    &lt;h1&gt;Aprenda programação com projetos práticos&lt;/h1&gt;
+    &lt;h1&gt;Bem-vindo ao ByteHub&lt;/h1&gt;
+    &lt;h1&gt;Increva-se&lt;/h1&gt;
+
+    &lt;p&gt;Curso do zero ao avançado. Turmas pequenas, mentoria individual e certificado reconhecido pelo mercado.&lt;/p&gt;
+    &lt;a href="/inscricao" class="cta"&gt;clique aqui&lt;/a&gt;
+
+    &lt;!-- ❌ Imagem 1600x1200 SEM width/height no HTML (CSS sobrescreve, causando CLS)
+         ❌ alt vazio
+         ❌ SEM loading=lazy
+         ❌ arquivo enorme (não otimizado)
+         ❌ texto crítico dentro da imagem (Google não lê bem) --&gt;
+    &lt;img src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='1600' height='1200'&gt;&lt;rect width='1600' height='1200' fill='%23ddd'/&gt;&lt;text x='800' y='500' fill='%23000' font-size='80' text-anchor='middle' font-family='sans-serif'&gt;BEM-VINDO AO BYTEHUB&lt;/text&gt;&lt;text x='800' y='650' fill='%23000' font-size='48' text-anchor='middle' font-family='sans-serif'&gt;CLIQUE AQUI PARA SABER MAIS&lt;/text&gt;&lt;/svg&gt;"
+         alt=""
+         class="hero-img"&gt;
+  &lt;/div&gt;
+
+  &lt;!-- ❌ Hierarquia pula: usa h4 direto abaixo de h1 --&gt;
+  &lt;h4&gt;Projetos reais&lt;/h4&gt;
+  &lt;div class="feature"&gt;Você constrói 5 projetos do portfólio durante o curso.&lt;/div&gt;
+
+  &lt;h4&gt;Mentoria individual&lt;/h4&gt;
+  &lt;div class="feature"&gt;Uma sessão 1 a 1 a cada quinze dias com um mentor.&lt;/div&gt;
+
+  &lt;h4&gt;Certificado reconhecido&lt;/h4&gt;
+  &lt;div class="feature"&gt;Ao final, você recebe certificado válido em todo o país.&lt;/div&gt;
+
+  &lt;div class="footer"&gt;
+    &lt;!-- ❌ Links internos sem texto semântico --&gt;
+    &lt;a href="/termos"&gt;clique aqui&lt;/a&gt; &bull; &lt;a href="/privacidade"&gt;clique aqui&lt;/a&gt;
+  &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab02"><iframe title="Preview LAB 02"></iframe></div>
+      <div class="diferencas">
+        <h4>❌ O que está ausente ou errado</h4>
+        <ul>
+          <li class="ruim">Title genérico "Home" (sem palavra-chave)</li>
+          <li class="ruim">Meta description ausente</li>
+          <li class="ruim">Canonical ausente</li>
+          <li class="ruim">Robots meta ausente</li>
+          <li class="ruim">Sem Open Graph</li>
+          <li class="ruim">Sem Schema.org</li>
+          <li class="ruim">3 elementos H1 na mesma página</li>
+          <li class="ruim">Hierarquia pula de H1 para H4</li>
+          <li class="ruim">Imagem 1600×1200 sem width/height → CLS alto</li>
+          <li class="ruim">Alt vazio em imagem informativa</li>
+          <li class="ruim">Sem lazy loading</li>
+          <li class="ruim">Texto crítico dentro da imagem (Google não indexa)</li>
+          <li class="ruim">CSS externo pesado bloqueando render</li>
+          <li class="ruim">2 scripts externos no head bloqueando render</li>
+          <li class="ruim">Links com "clique aqui" (sem texto semântico)</li>
+          <li class="ruim">lang ausente no html</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no PageSpeed</h5>
+          <ul style="padding-left:20px;margin-top:6px;">
+            <li>Checagem de "Meta description": <strong>falha</strong> — "Document does not have a meta description"</li>
+            <li>Checagem de "Links rastreáveis": <strong>falha</strong> — "Links do not have descriptive text"</li>
+            <li>Checagem de "Imagens com dimensões": <strong>falha</strong> — "Image elements do not have explicit width and height"</li>
+            <li>CLS: <strong>alto</strong> — o layout pula quando a imagem grande carrega</li>
+            <li>LCP: <strong>pior</strong> — a imagem 1600×1200 é o maior elemento da dobra</li>
+            <li>Render blocking: <strong>CSS e JS externos</strong> bloqueiam o primeiro paint</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- GUIA PAGE SPEED -->
+    <article class="guia" id="guia">
+      <h2>📊 Lab 03 — Guia para rodar as duas no PageSpeed Insights</h2>
+      <p class="desc">Passo a passo para o exercício comparativo. Você vai publicar as duas landing pages em URLs distintas e compará-las. Se não quiser publicar, pode rodar direto no CodePen/JsFiddle com "view".</p>
+
+      <div class="passo">
+        <span class="num">1</span><strong>Publique os dois arquivos em URLs públicas</strong>
+        <br>Caminho mais simples (gratuito): crie um repositório novo no GitHub, suba os dois como <code>index.html</code> e <code>sem-seo.html</code>, ative o GitHub Pages em Settings → Pages → Deploy from branch → main. Você terá:
+        <br><code>https://seu-usuario.github.io/landing-seo/</code> (COM SEO)
+        <br><code>https://seu-usuario.github.io/landing-seo/sem-seo.html</code> (SEM SEO)
+      </div>
+
+      <div class="passo">
+        <span class="num">2</span><strong>Abra o PageSpeed Insights</strong>
+        <br>Acesse <code>pagespeed.web.dev</code> e cole a primeira URL. Espere o resultado. Repita com a segunda URL.
+        <br>Abaixo, transcreva os números para comparar.
+      </div>
+
+      <div class="passo">
+        <span class="num">3</span><strong>Compare as duas seções do relatório</strong>
+        <br>O PageSpeed entrega DUAS coisas: <strong>score de performance</strong> (o grande, colorido) e <strong>checagens de SEO</strong> (lista informativa abaixo). As duas colunas abaixo são o que você quer comparar.
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Lab 01 (COM SEO)</th>
+            <th>Lab 02 (SEM SEO)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="bom">
+            <td><strong>Title</strong></td>
+            <td>Curso de Programação com Projetos Práticos | ByteHub</td>
+            <td>Home</td>
+          </tr>
+          <tr class="bom">
+            <td><strong>Meta description</strong></td>
+            <td>Presente (152 chars)</td>
+            <td class="ruim">Ausente</td>
+          </tr>
+          <tr class="bom">
+            <td><strong>Canonical</strong></td>
+            <td>Presente</td>
+            <td class="ruim">Ausente</td>
+          </tr>
+          <tr class="bom">
+            <td><strong>Schema.org</strong></td>
+            <td>Course em JSON-LD</td>
+            <td class="ruim">Ausente</td>
+          </tr>
+          <tr class="bom">
+            <td><strong>H1</strong></td>
+            <td>1 único H1</td>
+            <td class="ruim">3 elementos H1</td>
+          </tr>
+          <tr class="bom">
+            <td><strong>Alt de imagem</strong></td>
+            <td>"Aluno programando em notebook..."</td>
+            <td class="ruim">Vazio</td>
+          </tr>
+          <tr class="bom">
+            <td><strong>width/height da imagem</strong></td>
+            <td>400×300 explícitos</td>
+            <td class="ruim">CSS sobrescreve, sem dimensões no HTML</td>
+          </tr>
+          <tr class="bom">
+            <td><strong>Lang</strong></td>
+            <td>pt-BR</td>
+            <td class="ruim">Ausente</td>
+          </tr>
+          <tr class="bom">
+            <td><strong>Links internos</strong></td>
+            <td>Texto semântico</td>
+            <td class="ruim">"Clique aqui"</td>
+          </tr>
+          <tr class="bom">
+            <td><strong>Render blocking</strong></td>
+            <td>CSS inline</td>
+            <td class="ruim">CSS + 2 JS externos</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="alerta">
+        <strong>⚠️ Interpretação crítica:</strong> ao rodar as duas no PSI você verá que o <strong>score numérico grande</strong> pode não ser tão diferente (ambas são páginas simples). A diferença gritante estará nas <strong>checagens de SEO</strong> (meta, imagens, links) e em <strong>CLS e LCP</strong> — o layout "pula" na Lab 02 quando a imagem 1600×1200 carrega. <strong>Esse é o ponto didático:</strong> "PageSpeed 90" não significa "SEO perfeito", e "PageSpeed 85" pode ter metade das checagens de SEO falhando.
+      </div>
+
+      <div class="passo" style="margin-top:16px;">
+        <span class="num">4</span><strong>Anote no relatório</strong>
+        <br>No Google Forms de entrega, cole os prints dos dois relatórios lado a lado e responda: <em>"Quais checagens de SEO passaram no Lab 01 e falharam no Lab 02?"</em> — se apareceram pelo menos 5 divergências, você identificou a diferença corretamente.
+      </div>
+
+      <div class="passo">
+        <span class="num">5</span><strong>Opcional — bônus para quem quiser ir além</strong>
+        <br>No Lab 01, retire o <code>loading="eager"</code> da imagem e veja o que o PSI recomenda. Adicione <code>loading="lazy"</code> ao invés. Marque como o LCP muda (o carregamento fica mais rápido, mas a imagem "aparece depois" — tradeoff importante para a primeira dobra).
+      </div>
+    </article>
+
+  </main>
+</div>
+
+<div class="toast" id="toast">✅ Copiado!</div>
+
+<script>
+function pegarCodigo(labId){
+  var box = document.getElementById('code-' + labId);
+  if(!box) return null;
+  var pre = box.querySelector('pre');
+  if(!pre) return null;
+  return pre.textContent;
+}
+
+function mostrarCodigo(labId){
+  var box = document.getElementById('code-' + labId);
+  if(!box) return;
+  box.classList.toggle('show');
+}
+
+function decodificarEntidades(html){
+  var ta = document.createElement('textarea');
+  ta.innerHTML = html;
+  return ta.value;
+}
+
+function togglePreview(labId){
+  var frame = document.getElementById('frame-' + labId);
+  if(!frame) return;
+  var codigo = pegarCodigo(labId);
+  if(!codigo){ alert('Código do ' + labId + ' não encontrado.'); return; }
+  if(frame.classList.contains('show')){
+    frame.classList.remove('show');
+    return;
+  }
+  var codigoReal = decodificarEntidades(codigo);
+  var iframe = frame.querySelector('iframe');
+  iframe.srcdoc = codigoReal;
+  frame.classList.add('show');
+  frame.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function copiarLab(labId){
+  var codigo = pegarCodigo(labId);
+  if(!codigo){ alert('Código do ' + labId + ' não encontrado.'); return; }
+  var codigoReal = decodificarEntidades(codigo);
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(codigoReal).then(function(){
+      mostrarToast('✅ Código do ' + labId + ' copiado!');
+    }).catch(function(){ fallbackCopy(codigoReal); });
+  } else {
+    fallbackCopy(codigoReal);
+  }
+}
+
+function fallbackCopy(texto){
+  var ta = document.createElement('textarea');
+  ta.value = texto;
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); mostrarToast('✅ Código copiado!'); }
+  catch(e){ alert('Selecione o código manualmente.'); }
+  document.body.removeChild(ta);
+}
+
+function baixarLab(labId){
+  var codigo = pegarCodigo(labId);
+  if(!codigo){ alert('Código do ' + labId + ' não encontrado.'); return; }
+  var codigoReal = decodificarEntidades(codigo);
+  var blob = new Blob([codigoReal], {type:'text/html;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = labId + '.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  mostrarToast('⬇️ Download iniciado: ' + labId + '.html');
+}
+
+function mostrarToast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2500);
+}
+</script>
+</body>
+</html>
